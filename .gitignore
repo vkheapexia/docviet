@@ -1,0 +1,4 @@
+# Local planning documents
+*.docx
+~$*.docx
+
