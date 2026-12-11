@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!--
+    Central Package Management for DocViet (.NET 10 LTS).
+    License constraints (see AGENTS.md):
+      - ALLOWED: MIT / Apache-2.0 / BSD packages (e.g., Mediator, Mapperly, FluentValidation, Shouldly, NSubstitute, NetArchTest, Bogus, Testcontainers, Respawn)
+      - FORBIDDEN: MediatR, AutoMapper, FluentAssertions v8+ (commercial licenses)
+    Package versions will be added starting in DV-005 (Skeleton Backend).
+  -->
+  <ItemGroup>
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,20 @@
+# Lefthook Git Hooks for DocViet
+# Install once per machine: lefthook install
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      priority: 1
+      run: gitleaks protect --staged --redact --config .gitleaks.toml
+
+    dotnet-format:
+      priority: 2
+      glob: "backend/**/*.cs"
+      run: powershell -NoProfile -Command "if (Test-Path backend/DocViet.sln) { dotnet format backend/DocViet.sln --verify-no-changes }"
+
+    dart-format:
+      priority: 2
+      glob: "frontend/**/*.dart"
+      run: powershell -NoProfile -Command "if (Test-Path frontend/pubspec.yaml) { dart format --output=none --set-exit-if-changed {staged_files} }"
+

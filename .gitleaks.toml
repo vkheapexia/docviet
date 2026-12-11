@@ -1,0 +1,17 @@
+title = "DocViet Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist non-sensitive template and example files"
+paths = [
+  '''^\.env\.example$''',
+  '''^frontend/env/.*\.example\.json$''',
+  '''^infra/scripts/init-postgres\.sql$''',
+]
+regexes = [
+  '''CHANGE_ME_[A-Z0-9_]+''',
+  '''replace_with_[a-z0-9_]+''',
+]
+

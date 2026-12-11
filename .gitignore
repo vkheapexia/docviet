@@ -1,4 +1,104 @@
+# ==============================================================================
+# DocViet Monorepo .gitignore
+# ==============================================================================
+
 # Local planning documents
 *.docx
 ~$*.docx
+*.xlsx
+~$*.xlsx
 
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+frontend/env/*.json
+!frontend/env/*.example.json
+*.pfx
+*.p12
+*.pem
+*.key
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs & Editors
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================================================================
+# Backend (.NET 10)
+# ==============================================================================
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage*/
+*.trx
+*.coverage
+*.coveragexml
+.dotnet/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ==============================================================================
+# Frontend (Flutter / Dart)
+# ==============================================================================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+frontend/build/
+frontend/.metadata
+**/doc/api/
+*.iml
+*.ipr
+*.iws
+
+# Android / iOS / Web build artifacts (Phase 3 ready)
+frontend/android/app/debug
+frontend/android/app/profile
+frontend/android/app/release
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/App.framework
+frontend/ios/Flutter/Flutter.framework
+frontend/ios/Flutter/Flutter.podspec
+frontend/ios/Flutter/Generated.xcconfig
+frontend/ios/Flutter/ephemeral/
+frontend/ios/Flutter/app.flx
+frontend/ios/Flutter/app.zip
+frontend/ios/Flutter/flutter_assets/
+frontend/ios/ServiceDefinitions.json
+frontend/ios/Runner/GeneratedPluginRegistrant.*
+
+# ==============================================================================
+# Infra & Local Data
+# ==============================================================================
+infra/docker/compose.override.yml
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
