@@ -1,0 +1,57 @@
+{
+  "@@locale": "en",
+  "app_title": "DocViet",
+  "nav_home": "Home",
+  "nav_stories": "Stories",
+  "nav_profile": "Profile",
+  "nav_studio": "Studio",
+  "nav_admin": "Admin",
+  "nav_login": "Sign In",
+  "nav_logout": "Sign Out",
+  "nav_coming_soon": "Coming Soon",
+  "common_back_home": "Back to Home",
+  "common_role_label": "Active Role",
+  "common_api_base_url_label": "API Base URL",
+  "common_feature_flags_label": "Feature Flags",
+  "common_enabled": "Enabled",
+  "common_disabled": "Disabled",
+  "home_page_title": "Discover Stories",
+  "home_page_subtitle": "DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.",
+  "home_routes_section_title": "Route & Guard Matrix",
+  "home_open_stories_cta": "Browse Stories",
+  "home_open_studio_cta": "Open Studio",
+  "home_open_coming_soon_cta": "Preview Locked Feature",
+  "stories_page_title": "All Stories",
+  "stories_page_subtitle": "Public catalog route accessible to Guests and signed-in readers.",
+  "auth_login_title": "Sign In to DocViet",
+  "auth_login_subtitle": "Google and Facebook OAuth flows will connect here in DV-012 / DV-013.",
+  "auth_login_redirect_notice": "Sign in is required to continue to {targetPath}.",
+  "@auth_login_redirect_notice": {
+    "placeholders": {
+      "targetPath": {
+        "type": "String"
+      }
+    }
+  },
+  "auth_debug_sign_in_reader": "Preview as Reader",
+  "auth_debug_sign_in_creator": "Preview as Creator",
+  "auth_debug_sign_in_admin": "Preview as Admin",
+  "auth_debug_sign_out": "Reset to Guest",
+  "profile_page_title": "Reader Profile",
+  "profile_page_subtitle": "Protected route for authenticated users. Progress and preferences land in Phase 1.",
+  "studio_page_title": "Creator Studio",
+  "studio_page_subtitle": "Protected route restricted to the Creator role.",
+  "admin_page_title": "Admin Console",
+  "admin_page_subtitle": "Protected route restricted to the Admin role.",
+  "coming_soon_page_title": "Coming Soon",
+  "coming_soon_page_subtitle": "This feature is disabled in MVP via feature flags.",
+  "not_found_page_title": "Page Not Found",
+  "not_found_page_subtitle": "The requested page does not exist or is unavailable.",
+  "role_guest": "Guest",
+  "role_reader": "Reader",
+  "role_vip_reader": "VIP Reader",
+  "role_creator": "Creator",
+  "role_admin": "Admin",
+  "debug_role_switcher_label": "DEV SESSION"
+}
+
