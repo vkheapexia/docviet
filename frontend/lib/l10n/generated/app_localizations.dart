@@ -1,0 +1,401 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @app_title.
+  ///
+  /// In en, this message translates to:
+  /// **'DocViet'**
+  String get app_title;
+
+  /// No description provided for @nav_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get nav_home;
+
+  /// No description provided for @nav_stories.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories'**
+  String get nav_stories;
+
+  /// No description provided for @nav_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get nav_profile;
+
+  /// No description provided for @nav_studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Studio'**
+  String get nav_studio;
+
+  /// No description provided for @nav_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get nav_admin;
+
+  /// No description provided for @nav_login.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get nav_login;
+
+  /// No description provided for @nav_logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get nav_logout;
+
+  /// No description provided for @nav_coming_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get nav_coming_soon;
+
+  /// No description provided for @common_back_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get common_back_home;
+
+  /// No description provided for @common_role_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Role'**
+  String get common_role_label;
+
+  /// No description provided for @common_api_base_url_label.
+  ///
+  /// In en, this message translates to:
+  /// **'API Base URL'**
+  String get common_api_base_url_label;
+
+  /// No description provided for @common_feature_flags_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature Flags'**
+  String get common_feature_flags_label;
+
+  /// No description provided for @common_enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get common_enabled;
+
+  /// No description provided for @common_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get common_disabled;
+
+  /// No description provided for @home_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Stories'**
+  String get home_page_title;
+
+  /// No description provided for @home_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.'**
+  String get home_page_subtitle;
+
+  /// No description provided for @home_routes_section_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Route & Guard Matrix'**
+  String get home_routes_section_title;
+
+  /// No description provided for @home_open_stories_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Stories'**
+  String get home_open_stories_cta;
+
+  /// No description provided for @home_open_studio_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Studio'**
+  String get home_open_studio_cta;
+
+  /// No description provided for @home_open_coming_soon_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Locked Feature'**
+  String get home_open_coming_soon_cta;
+
+  /// No description provided for @stories_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'All Stories'**
+  String get stories_page_title;
+
+  /// No description provided for @stories_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public catalog route accessible to Guests and signed-in readers.'**
+  String get stories_page_subtitle;
+
+  /// No description provided for @auth_login_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In to DocViet'**
+  String get auth_login_title;
+
+  /// No description provided for @auth_login_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google and Facebook OAuth flows will connect here in DV-012 / DV-013.'**
+  String get auth_login_subtitle;
+
+  /// No description provided for @auth_login_redirect_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in is required to continue to {targetPath}.'**
+  String auth_login_redirect_notice(String targetPath);
+
+  /// No description provided for @auth_debug_sign_in_reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview as Reader'**
+  String get auth_debug_sign_in_reader;
+
+  /// No description provided for @auth_debug_sign_in_creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview as Creator'**
+  String get auth_debug_sign_in_creator;
+
+  /// No description provided for @auth_debug_sign_in_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview as Admin'**
+  String get auth_debug_sign_in_admin;
+
+  /// No description provided for @auth_debug_sign_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Guest'**
+  String get auth_debug_sign_out;
+
+  /// No description provided for @profile_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reader Profile'**
+  String get profile_page_title;
+
+  /// No description provided for @profile_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected route for authenticated users. Progress and preferences land in Phase 1.'**
+  String get profile_page_subtitle;
+
+  /// No description provided for @studio_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator Studio'**
+  String get studio_page_title;
+
+  /// No description provided for @studio_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected route restricted to the Creator role.'**
+  String get studio_page_subtitle;
+
+  /// No description provided for @admin_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Console'**
+  String get admin_page_title;
+
+  /// No description provided for @admin_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected route restricted to the Admin role.'**
+  String get admin_page_subtitle;
+
+  /// No description provided for @coming_soon_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get coming_soon_page_title;
+
+  /// No description provided for @coming_soon_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is disabled in MVP via feature flags.'**
+  String get coming_soon_page_subtitle;
+
+  /// No description provided for @not_found_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Page Not Found'**
+  String get not_found_page_title;
+
+  /// No description provided for @not_found_page_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested page does not exist or is unavailable.'**
+  String get not_found_page_subtitle;
+
+  /// No description provided for @role_guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get role_guest;
+
+  /// No description provided for @role_reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reader'**
+  String get role_reader;
+
+  /// No description provided for @role_vip_reader.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP Reader'**
+  String get role_vip_reader;
+
+  /// No description provided for @role_creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get role_creator;
+
+  /// No description provided for @role_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get role_admin;
+
+  /// No description provided for @debug_role_switcher_label.
+  ///
+  /// In en, this message translates to:
+  /// **'DEV SESSION'**
+  String get debug_role_switcher_label;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -9,6 +9,7 @@ analyzer:
     - "**/*.gr.dart"
     - "lib/l10n/generated/**"
     - "build/**"
+    - web/**
   language:
     strict-casts: true
     strict-inference: true
