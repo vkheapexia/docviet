@@ -1,4 +1,5 @@
 using DocViet.Application.Abstractions;
+using DocViet.Infrastructure.Health;
 using DocViet.Infrastructure.Options;
 using DocViet.Infrastructure.Persistence;
 using DocViet.Infrastructure.Time;
@@ -28,6 +29,13 @@ public static class DependencyInjection
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services.AddOptions<StorageOptions>()
+            .Bind(configuration.GetSection(StorageOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddHttpClient(StorageHealthCheck.HttpClientName);
+
         services.AddDbContext<AppDbContext>((serviceProvider, options) =>
         {
             DatabaseOptions dbOptions = serviceProvider
@@ -41,6 +49,8 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddSingleton<IClock, SystemClock>();
+        services.AddTransient<PostgresHealthCheck>();
+        services.AddTransient<StorageHealthCheck>();
 
         return services;
     }

@@ -73,6 +73,10 @@ dotnet run --project backend/src/DocViet.Api
 flutter run -d edge --dart-define-from-file=frontend/env/local.json
 ```
 
+Các endpoint Backend local (Development):
+- **Health (Liveness / Readiness):** `http://127.0.0.1:5000/health/live` · `http://127.0.0.1:5000/health/ready`
+- **OpenAPI / Scalar UI (chỉ Dev/Staging):** `http://127.0.0.1:5000/openapi/v1.json` · `http://127.0.0.1:5000/scalar/v1`
+
 ---
 
 ## Các lệnh `just` thường dùng

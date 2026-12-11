@@ -67,16 +67,22 @@ public static class DocVietProblemDetails
             problem.Extensions["code"] = MapDefaultCode(status);
         }
 
-        if (!problem.Extensions.ContainsKey("traceId"))
-        {
-            problem.Extensions["traceId"] = ResolveTraceId(httpContext);
-        }
+        // Always normalize traceId to the W3C TraceId so HTTP error payloads
+        // match Serilog and OpenTelemetry traces (overriding ASP.NET Core's full traceparent default).
+        problem.Extensions["traceId"] = ResolveTraceId(httpContext);
     }
 
     public static string ResolveTraceId(HttpContext httpContext)
     {
         ArgumentNullException.ThrowIfNull(httpContext);
-        return Activity.Current?.Id ?? httpContext.TraceIdentifier;
+
+        Activity? current = Activity.Current;
+        if (current is not null && current.TraceId != default)
+        {
+            return current.TraceId.ToString();
+        }
+
+        return httpContext.TraceIdentifier;
     }
 
     private static (int StatusCode, string Title, string TypeUri) MapMetadata(ErrorType errorType) =>
