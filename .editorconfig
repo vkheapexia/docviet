@@ -43,7 +43,7 @@ csharp_style_expression_bodied_properties = true:suggestion
 csharp_style_pattern_matching_over_is_with_cast_check = true:warning
 csharp_style_pattern_matching_over_as_with_null_check = true:warning
 csharp_style_prefer_null_check_over_type_check = true:warning
-csharp_style_unused_value_expression_statement_preference = discard_variable:warning
+csharp_style_unused_value_expression_statement_preference = discard_variable:silent
 csharp_style_unused_value_assignment_preference = discard_variable:warning
 
 # New line & spacing preferences
@@ -96,7 +96,10 @@ dotnet_naming_symbols.constants.applicable_kinds = field, local
 dotnet_naming_symbols.constants.applicable_accessibilities = *
 dotnet_naming_symbols.constants.required_modifiers = const
 
+# DocViet is a C#-only codebase and intentionally uses domain names such as `Error` (AGENTS.md)
+dotnet_diagnostic.CA1716.severity = none
+
 # Suppress CA1707 (underscores in identifiers) only in test files (Method_Scenario_ExpectedResult)
-[*Tests/**/*.cs]
+[**/tests/**/*.cs]
 dotnet_diagnostic.CA1707.severity = none
 
