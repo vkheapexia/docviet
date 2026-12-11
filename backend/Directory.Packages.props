@@ -6,11 +6,34 @@
   <!--
     Central Package Management for DocViet (.NET 10 LTS).
     License constraints (see AGENTS.md):
-      - ALLOWED: MIT / Apache-2.0 / BSD packages (e.g., Mediator, Mapperly, FluentValidation, Shouldly, NSubstitute, NetArchTest, Bogus, Testcontainers, Respawn)
+      - ALLOWED: MIT / Apache-2.0 / BSD / PostgreSQL packages
       - FORBIDDEN: MediatR, AutoMapper, FluentAssertions v8+ (commercial licenses)
-    Package versions will be added starting in DV-005 (Skeleton Backend).
   -->
   <ItemGroup>
+    <!-- Validation -->
+    <PackageVersion Include="FluentValidation" Version="12.2.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+
+    <!-- Persistence (.NET 10 + PostgreSQL) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+
+    <!-- Feature Flags & Microsoft.Extensions (.NET 10 LTS) -->
+    <PackageVersion Include="Microsoft.FeatureManagement.AspNetCore" Version="4.8.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.16" />
+
+    <!-- Testing (MIT / Apache-2.0) -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>
-

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pure domain layer: depends ONLY on DocViet.SharedKernel (no EF Core, ASP.NET, or external packages) -->
+  <ItemGroup>
+    <ProjectReference Include="..\DocViet.SharedKernel\DocViet.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>
+
