@@ -8,7 +8,7 @@ description = "Allowlist non-sensitive template and example files"
 paths = [
   '''^\.env\.example$''',
   '''^frontend/env/.*\.example\.json$''',
-  '''^infra/scripts/init-postgres\.sql$''',
+  '''^infra/scripts/init-postgres\.sh$''',
 ]
 regexes = [
   '''CHANGE_ME_[A-Z0-9_]+''',
