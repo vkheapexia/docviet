@@ -9,18 +9,34 @@
   "nav_login": "Sign In",
   "nav_logout": "Sign Out",
   "nav_coming_soon": "Coming Soon",
+  "nav_locked_preview": "Locked",
+  "top_bar_route_hint": "docviet.app{path}",
+  "@top_bar_route_hint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "common_back_home": "Back to Home",
   "common_role_label": "Active Role",
-  "common_api_base_url_label": "API Base URL",
+  "common_api_base_url_label": "API Endpoint",
   "common_feature_flags_label": "Feature Flags",
   "common_enabled": "Enabled",
-  "common_disabled": "Disabled",
+  "common_disabled": "MVP Locked",
   "home_page_title": "Discover Stories",
-  "home_page_subtitle": "DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.",
-  "home_routes_section_title": "Route & Guard Matrix",
+  "home_page_subtitle": "Spatial Liquid Glass reading sanctuary — calm chrome, vivid stories.",
+  "home_routes_section_title": "Spatial Preview & Guard Matrix",
+  "home_spotlight_title": "Reading Experience Foundation",
+  "home_spotlight_subtitle": "Pure white monochrome controls float over smoked glass so covers and pages stay vivid without glare.",
+  "home_quick_actions_title": "Quick Routes",
+  "home_featured_card_badge": "Chapter 1 Free",
+  "home_featured_card_title": "Silent Lanterns",
+  "home_featured_card_meta": "Illustrated Series · Preview Card",
+  "home_see_all_stories": "See all stories",
   "home_open_stories_cta": "Browse Stories",
   "home_open_studio_cta": "Open Studio",
-  "home_open_coming_soon_cta": "Preview Locked Feature",
+  "home_open_coming_soon_cta": "Locked Feature",
   "stories_page_title": "All Stories",
   "stories_page_subtitle": "Public catalog route accessible to Guests and signed-in readers.",
   "auth_login_title": "Sign In to DocViet",
@@ -52,6 +68,5 @@
   "role_vip_reader": "VIP Reader",
   "role_creator": "Creator",
   "role_admin": "Admin",
-  "debug_role_switcher_label": "DEV SESSION"
+  "debug_role_switcher_label": "Dev Role"
 }
-

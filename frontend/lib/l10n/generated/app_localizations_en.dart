@@ -36,13 +36,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nav_coming_soon => 'Coming Soon';
 
   @override
+  String get nav_locked_preview => 'Locked';
+
+  @override
+  String top_bar_route_hint(String path) {
+    return 'docviet.app$path';
+  }
+
+  @override
   String get common_back_home => 'Back to Home';
 
   @override
   String get common_role_label => 'Active Role';
 
   @override
-  String get common_api_base_url_label => 'API Base URL';
+  String get common_api_base_url_label => 'API Endpoint';
 
   @override
   String get common_feature_flags_label => 'Feature Flags';
@@ -51,17 +59,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_enabled => 'Enabled';
 
   @override
-  String get common_disabled => 'Disabled';
+  String get common_disabled => 'MVP Locked';
 
   @override
   String get home_page_title => 'Discover Stories';
 
   @override
   String get home_page_subtitle =>
-      'DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.';
+      'Spatial Liquid Glass reading sanctuary — calm chrome, vivid stories.';
 
   @override
-  String get home_routes_section_title => 'Route & Guard Matrix';
+  String get home_routes_section_title => 'Spatial Preview & Guard Matrix';
+
+  @override
+  String get home_spotlight_title => 'Reading Experience Foundation';
+
+  @override
+  String get home_spotlight_subtitle =>
+      'Pure white monochrome controls float over smoked glass so covers and pages stay vivid without glare.';
+
+  @override
+  String get home_quick_actions_title => 'Quick Routes';
+
+  @override
+  String get home_featured_card_badge => 'Chapter 1 Free';
+
+  @override
+  String get home_featured_card_title => 'Silent Lanterns';
+
+  @override
+  String get home_featured_card_meta => 'Illustrated Series · Preview Card';
+
+  @override
+  String get home_see_all_stories => 'See all stories';
 
   @override
   String get home_open_stories_cta => 'Browse Stories';
@@ -70,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home_open_studio_cta => 'Open Studio';
 
   @override
-  String get home_open_coming_soon_cta => 'Preview Locked Feature';
+  String get home_open_coming_soon_cta => 'Locked Feature';
 
   @override
   String get stories_page_title => 'All Stories';
@@ -154,5 +184,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get role_admin => 'Admin';
 
   @override
-  String get debug_role_switcher_label => 'DEV SESSION';
+  String get debug_role_switcher_label => 'Dev Role';
 }

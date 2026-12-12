@@ -43,7 +43,7 @@ lib/features/<feature_name>/
 3. **Presentation (`presentation/`):**
    - State management dùng `riverpod_generator` (`@riverpod`), đặt tên kết thúc bằng `Provider` hoặc `Controller`.
    - Khai báo route mới trong `lib/app/` (`go_router`), cấu hình redirect/guard theo role (`Guest`, `Reader`, `Creator`, `Admin`) và feature flag (`core/config/`).
-   - UI phải tuân thủ design system ở skill `docviet-ui-design` (Dark mode mặc định, Liquid Glass / Spatial UI, viền Neon, **tuyệt đối `BorderRadius.zero`**), dùng widget chung tại `core/widgets/`.
+   - UI phải tuân thủ design system ở skill `docviet-ui-design` (Dark Smoked Liquid Glass, Pure White Monochrome kiểu visionOS, đường cong đồng tâm Superellipse/Capsule, Detached Ornaments, không xếp Glass on Glass), dùng widget chung tại `core/widgets/`.
    - UI phải responsive cho **Mobile Web / PWA** trước, tránh phụ thuộc thao tác chỉ có trên desktop.
    - Không đưa chuỗi chưa sanitize vào `HtmlElementView` / `dart:html`.
 

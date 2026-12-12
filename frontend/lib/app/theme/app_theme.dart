@@ -2,26 +2,36 @@ import 'package:docviet_frontend/app/theme/docviet_colors.dart';
 import 'package:docviet_frontend/app/theme/docviet_glass.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// DocViet theme factory enforcing Dark-first styling and strict 0px corners.
+/// DocViet theme factory adhering to Apple HIG Liquid Glass & visionOS
+/// Pure White Monochrome styling with concentric superellipse geometry.
 abstract final class AppTheme {
-  static const RoundedRectangleBorder sharpShape = RoundedRectangleBorder();
-
   static ThemeData dark() {
     const colors = DocVietColors.dark;
     const glass = DocVietGlass.dark;
 
+    final platterShape = RoundedSuperellipseBorder(
+      borderRadius: BorderRadius.circular(glass.radiusPlatter),
+      side: BorderSide(color: colors.borderSubtle),
+    );
+    final windowShape = RoundedSuperellipseBorder(
+      borderRadius: BorderRadius.circular(glass.radiusWindow),
+      side: BorderSide(color: colors.borderSubtle),
+    );
+    const pillShape = StadiumBorder();
+    final controlRadius = BorderRadius.circular(glass.radiusControl);
+
     final colorScheme = ColorScheme.dark(
-      primary: colors.neonPrimary,
-      onPrimary: colors.bgCanvas,
-      secondary: colors.neonSecondary,
-      onSecondary: colors.textPrimary,
-      error: colors.neonDanger,
+      primary: colors.accentPrimary,
+      onPrimary: colors.onAccentPrimary,
+      secondary: colors.textPrimary,
+      onSecondary: colors.onAccentPrimary,
+      error: colors.semanticDanger,
       onError: colors.textPrimary,
-      surface: colors.bgSurface,
+      surface: glass.solidFallbackTop,
       onSurface: colors.textPrimary,
       onSurfaceVariant: colors.textSecondary,
       outline: colors.borderSubtle,
-      outlineVariant: colors.borderSubtle,
+      outlineVariant: colors.borderRecessed,
     );
 
     final baseTextTheme = ThemeData.dark(useMaterial3: true).textTheme.apply(
@@ -37,16 +47,34 @@ abstract final class AppTheme {
       canvasColor: colors.bgCanvas,
       textTheme: baseTextTheme.copyWith(
         headlineMedium: baseTextTheme.headlineMedium?.copyWith(
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.5,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.6,
+          height: 1.15,
+        ),
+        headlineSmall: baseTextTheme.headlineSmall?.copyWith(
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.4,
+          height: 1.2,
         ),
         titleLarge: baseTextTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w600,
-          letterSpacing: -0.2,
+          letterSpacing: -0.25,
+        ),
+        titleMedium: baseTextTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w500,
+          letterSpacing: -0.1,
+        ),
+        bodyLarge: baseTextTheme.bodyLarge?.copyWith(
+          color: colors.textSecondary,
+          height: 1.45,
+        ),
+        bodyMedium: baseTextTheme.bodyMedium?.copyWith(
+          color: colors.textSecondary,
+          height: 1.45,
         ),
         labelLarge: baseTextTheme.labelLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.6,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.1,
         ),
       ),
       appBarTheme: AppBarTheme(
@@ -54,72 +82,74 @@ abstract final class AppTheme {
         foregroundColor: colors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
-        shape: sharpShape,
       ),
       cardTheme: CardThemeData(
-        color: colors.bgSurface,
+        color: colors.platterElevated,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: colors.borderSubtle),
-        ),
+        shape: platterShape,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colors.bgSurfaceElevated,
+        backgroundColor: glass.solidFallbackTop,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: colors.neonPrimary.withValues(alpha: 0.5)),
-        ),
+        shape: windowShape,
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colors.bgSurfaceElevated,
+        backgroundColor: glass.solidFallbackTop,
         elevation: 0,
-        shape: sharpShape,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(glass.radiusWindow),
+          ),
+        ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: colors.bgSurface,
-        selectedColor: colors.neonPrimary.withValues(alpha: 0.16),
+        backgroundColor: colors.controlFill,
+        selectedColor: colors.accentPrimary,
         side: BorderSide(color: colors.borderSubtle),
-        shape: sharpShape,
+        shape: pillShape,
         labelStyle: TextStyle(color: colors.textPrimary),
+        secondaryLabelStyle: TextStyle(color: colors.onAccentPrimary),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: colors.bgSurfaceElevated,
+        backgroundColor: glass.solidFallbackTop,
         contentTextStyle: TextStyle(color: colors.textPrimary),
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: colors.neonPrimary.withValues(alpha: 0.6)),
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(glass.radiusCard),
+          side: BorderSide(color: colors.borderSubtle),
         ),
         behavior: SnackBarBehavior.floating,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: colors.bgSurfaceElevated,
+        color: glass.solidFallbackTop,
         elevation: 0,
-        shape: RoundedRectangleBorder(
+        shape: RoundedSuperellipseBorder(
+          borderRadius: BorderRadius.circular(glass.radiusCard),
           side: BorderSide(color: colors.borderSubtle),
         ),
       ),
       tooltipTheme: TooltipThemeData(
         textStyle: TextStyle(color: colors.textPrimary, fontSize: 12),
-        decoration: BoxDecoration(
-          color: colors.bgSurfaceElevated.withValues(alpha: 0.94),
-          border: Border.fromBorderSide(
-            BorderSide(color: colors.neonPrimary.withValues(alpha: 0.45)),
+        decoration: ShapeDecoration(
+          color: glass.solidFallbackTop.withValues(alpha: 0.94),
+          shape: RoundedSuperellipseBorder(
+            borderRadius: BorderRadius.circular(10),
+            side: BorderSide(color: colors.borderSubtle),
           ),
-          borderRadius: BorderRadius.zero,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          shape: sharpShape,
+          shape: pillShape,
           elevation: 0,
           minimumSize: const Size(44, 44),
-          backgroundColor: colors.neonPrimary,
-          foregroundColor: colors.bgCanvas,
+          backgroundColor: colors.accentPrimary,
+          foregroundColor: colors.onAccentPrimary,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          shape: sharpShape,
+          shape: pillShape,
           minimumSize: const Size(44, 44),
           foregroundColor: colors.textPrimary,
           side: BorderSide(color: colors.borderSubtle),
@@ -127,22 +157,22 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          shape: sharpShape,
+          shape: pillShape,
           minimumSize: const Size(44, 44),
-          backgroundColor: colors.neonPrimary,
-          foregroundColor: colors.bgCanvas,
+          backgroundColor: colors.accentPrimary,
+          foregroundColor: colors.onAccentPrimary,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          shape: sharpShape,
+          shape: pillShape,
           minimumSize: const Size(44, 44),
-          foregroundColor: colors.neonPrimary,
+          foregroundColor: colors.textPrimary,
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
-          shape: sharpShape,
+          shape: const CircleBorder(),
           minimumSize: const Size(44, 44),
         ),
       ),
@@ -153,25 +183,35 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colors.bgSurface,
-        hintStyle: TextStyle(color: colors.textSecondary),
+        fillColor: colors.platterRecessed,
+        hintStyle: TextStyle(color: colors.textMuted),
         labelStyle: TextStyle(color: colors.textSecondary),
-        border: const OutlineInputBorder(borderRadius: BorderRadius.zero),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: controlRadius,
+          borderSide: BorderSide(color: colors.borderSubtle),
+        ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: controlRadius,
           borderSide: BorderSide(color: colors.borderSubtle),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(color: colors.neonPrimary, width: 1.5),
+          borderRadius: controlRadius,
+          borderSide: BorderSide(
+            color: colors.accentPrimary.withValues(alpha: 0.72),
+            width: 1.25,
+          ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(color: colors.neonDanger),
+          borderRadius: controlRadius,
+          borderSide: BorderSide(color: colors.semanticDanger),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(color: colors.neonDanger, width: 1.5),
+          borderRadius: controlRadius,
+          borderSide: BorderSide(color: colors.semanticDanger, width: 1.25),
         ),
       ),
       extensions: const <ThemeExtension<dynamic>>[colors, glass],

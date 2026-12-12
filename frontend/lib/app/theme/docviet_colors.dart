@@ -1,79 +1,115 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Semantic color tokens for DocViet's Dark · Liquid Glass · Neon design system.
+/// Semantic color tokens for DocViet's Dark Smoked Liquid Glass &
+/// visionOS Pure White Monochrome design system.
 @immutable
 final class DocVietColors extends ThemeExtension<DocVietColors> {
   const DocVietColors({
     required this.bgCanvas,
-    required this.bgSurface,
-    required this.bgSurfaceElevated,
+    required this.bgReaderCanvas,
+    required this.ambientWarm,
+    required this.ambientAmber,
+    required this.ambientCool,
+    required this.accentPrimary,
+    required this.onAccentPrimary,
+    required this.platterElevated,
+    required this.platterRecessed,
+    required this.controlFill,
+    required this.controlHover,
     required this.borderSubtle,
-    required this.neonPrimary,
-    required this.neonSecondary,
-    required this.neonDanger,
-    required this.neonSuccess,
+    required this.borderRecessed,
     required this.textPrimary,
     required this.textSecondary,
-    required this.ambientCyan,
-    required this.ambientViolet,
+    required this.textMuted,
+    required this.semanticSuccess,
+    required this.semanticWarning,
+    required this.semanticDanger,
   });
 
   static const DocVietColors dark = DocVietColors(
-    bgCanvas: Color(0xFF06070B),
-    bgSurface: Color(0xFF0D1018),
-    bgSurfaceElevated: Color(0xFF131826),
-    borderSubtle: Color(0x1FFFFFFF),
-    neonPrimary: Color(0xFF00F0FF),
-    neonSecondary: Color(0xFFC04BFF),
-    neonDanger: Color(0xFFFF2E63),
-    neonSuccess: Color(0xFF00F59B),
-    textPrimary: Color(0xFFF4F6FB),
-    textSecondary: Color(0xFF94A0B8),
-    ambientCyan: Color(0x1F00F0FF),
-    ambientViolet: Color(0x1CC04BFF),
+    bgCanvas: Color(0xFF0B0A09),
+    bgReaderCanvas: Color(0xFF0A0A0B),
+    ambientWarm: Color(0x47D48C4E),
+    ambientAmber: Color(0x388F5528),
+    ambientCool: Color(0x3D233348),
+    accentPrimary: Color(0xFFFFFFFF),
+    onAccentPrimary: Color(0xFF0E0D0C),
+    platterElevated: Color(0x17FFFFFF),
+    platterRecessed: Color(0x47000000),
+    controlFill: Color(0x21FFFFFF),
+    controlHover: Color(0x36FFFFFF),
+    borderSubtle: Color(0x1CFFFFFF),
+    borderRecessed: Color(0x12FFFFFF),
+    textPrimary: Color(0xF2FFFFFF),
+    textSecondary: Color(0xA3FFFFFF),
+    textMuted: Color(0x6BFFFFFF),
+    semanticSuccess: Color(0xFF4ADE80),
+    semanticWarning: Color(0xFFFBBF24),
+    semanticDanger: Color(0xFFFF5C77),
   );
 
   final Color bgCanvas;
-  final Color bgSurface;
-  final Color bgSurfaceElevated;
+  final Color bgReaderCanvas;
+  final Color ambientWarm;
+  final Color ambientAmber;
+  final Color ambientCool;
+  final Color accentPrimary;
+  final Color onAccentPrimary;
+  final Color platterElevated;
+  final Color platterRecessed;
+  final Color controlFill;
+  final Color controlHover;
   final Color borderSubtle;
-  final Color neonPrimary;
-  final Color neonSecondary;
-  final Color neonDanger;
-  final Color neonSuccess;
+  final Color borderRecessed;
   final Color textPrimary;
   final Color textSecondary;
-  final Color ambientCyan;
-  final Color ambientViolet;
+  final Color textMuted;
+  final Color semanticSuccess;
+  final Color semanticWarning;
+  final Color semanticDanger;
 
   @override
   DocVietColors copyWith({
     Color? bgCanvas,
-    Color? bgSurface,
-    Color? bgSurfaceElevated,
+    Color? bgReaderCanvas,
+    Color? ambientWarm,
+    Color? ambientAmber,
+    Color? ambientCool,
+    Color? accentPrimary,
+    Color? onAccentPrimary,
+    Color? platterElevated,
+    Color? platterRecessed,
+    Color? controlFill,
+    Color? controlHover,
     Color? borderSubtle,
-    Color? neonPrimary,
-    Color? neonSecondary,
-    Color? neonDanger,
-    Color? neonSuccess,
+    Color? borderRecessed,
     Color? textPrimary,
     Color? textSecondary,
-    Color? ambientCyan,
-    Color? ambientViolet,
+    Color? textMuted,
+    Color? semanticSuccess,
+    Color? semanticWarning,
+    Color? semanticDanger,
   }) {
     return DocVietColors(
       bgCanvas: bgCanvas ?? this.bgCanvas,
-      bgSurface: bgSurface ?? this.bgSurface,
-      bgSurfaceElevated: bgSurfaceElevated ?? this.bgSurfaceElevated,
+      bgReaderCanvas: bgReaderCanvas ?? this.bgReaderCanvas,
+      ambientWarm: ambientWarm ?? this.ambientWarm,
+      ambientAmber: ambientAmber ?? this.ambientAmber,
+      ambientCool: ambientCool ?? this.ambientCool,
+      accentPrimary: accentPrimary ?? this.accentPrimary,
+      onAccentPrimary: onAccentPrimary ?? this.onAccentPrimary,
+      platterElevated: platterElevated ?? this.platterElevated,
+      platterRecessed: platterRecessed ?? this.platterRecessed,
+      controlFill: controlFill ?? this.controlFill,
+      controlHover: controlHover ?? this.controlHover,
       borderSubtle: borderSubtle ?? this.borderSubtle,
-      neonPrimary: neonPrimary ?? this.neonPrimary,
-      neonSecondary: neonSecondary ?? this.neonSecondary,
-      neonDanger: neonDanger ?? this.neonDanger,
-      neonSuccess: neonSuccess ?? this.neonSuccess,
+      borderRecessed: borderRecessed ?? this.borderRecessed,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
-      ambientCyan: ambientCyan ?? this.ambientCyan,
-      ambientViolet: ambientViolet ?? this.ambientViolet,
+      textMuted: textMuted ?? this.textMuted,
+      semanticSuccess: semanticSuccess ?? this.semanticSuccess,
+      semanticWarning: semanticWarning ?? this.semanticWarning,
+      semanticDanger: semanticDanger ?? this.semanticDanger,
     );
   }
 
@@ -84,23 +120,42 @@ final class DocVietColors extends ThemeExtension<DocVietColors> {
     }
     return DocVietColors(
       bgCanvas: Color.lerp(bgCanvas, other.bgCanvas, t) ?? bgCanvas,
-      bgSurface: Color.lerp(bgSurface, other.bgSurface, t) ?? bgSurface,
-      bgSurfaceElevated:
-          Color.lerp(bgSurfaceElevated, other.bgSurfaceElevated, t) ??
-          bgSurfaceElevated,
+      bgReaderCanvas:
+          Color.lerp(bgReaderCanvas, other.bgReaderCanvas, t) ?? bgReaderCanvas,
+      ambientWarm: Color.lerp(ambientWarm, other.ambientWarm, t) ?? ambientWarm,
+      ambientAmber:
+          Color.lerp(ambientAmber, other.ambientAmber, t) ?? ambientAmber,
+      ambientCool: Color.lerp(ambientCool, other.ambientCool, t) ?? ambientCool,
+      accentPrimary:
+          Color.lerp(accentPrimary, other.accentPrimary, t) ?? accentPrimary,
+      onAccentPrimary:
+          Color.lerp(onAccentPrimary, other.onAccentPrimary, t) ??
+          onAccentPrimary,
+      platterElevated:
+          Color.lerp(platterElevated, other.platterElevated, t) ??
+          platterElevated,
+      platterRecessed:
+          Color.lerp(platterRecessed, other.platterRecessed, t) ??
+          platterRecessed,
+      controlFill: Color.lerp(controlFill, other.controlFill, t) ?? controlFill,
+      controlHover:
+          Color.lerp(controlHover, other.controlHover, t) ?? controlHover,
       borderSubtle:
           Color.lerp(borderSubtle, other.borderSubtle, t) ?? borderSubtle,
-      neonPrimary: Color.lerp(neonPrimary, other.neonPrimary, t) ?? neonPrimary,
-      neonSecondary:
-          Color.lerp(neonSecondary, other.neonSecondary, t) ?? neonSecondary,
-      neonDanger: Color.lerp(neonDanger, other.neonDanger, t) ?? neonDanger,
-      neonSuccess: Color.lerp(neonSuccess, other.neonSuccess, t) ?? neonSuccess,
+      borderRecessed:
+          Color.lerp(borderRecessed, other.borderRecessed, t) ?? borderRecessed,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t) ?? textPrimary,
       textSecondary:
           Color.lerp(textSecondary, other.textSecondary, t) ?? textSecondary,
-      ambientCyan: Color.lerp(ambientCyan, other.ambientCyan, t) ?? ambientCyan,
-      ambientViolet:
-          Color.lerp(ambientViolet, other.ambientViolet, t) ?? ambientViolet,
+      textMuted: Color.lerp(textMuted, other.textMuted, t) ?? textMuted,
+      semanticSuccess:
+          Color.lerp(semanticSuccess, other.semanticSuccess, t) ??
+          semanticSuccess,
+      semanticWarning:
+          Color.lerp(semanticWarning, other.semanticWarning, t) ??
+          semanticWarning,
+      semanticDanger:
+          Color.lerp(semanticDanger, other.semanticDanger, t) ?? semanticDanger,
     );
   }
 }

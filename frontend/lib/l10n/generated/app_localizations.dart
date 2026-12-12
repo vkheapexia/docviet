@@ -145,6 +145,18 @@ abstract class AppLocalizations {
   /// **'Coming Soon'**
   String get nav_coming_soon;
 
+  /// No description provided for @nav_locked_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get nav_locked_preview;
+
+  /// No description provided for @top_bar_route_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'docviet.app{path}'**
+  String top_bar_route_hint(String path);
+
   /// No description provided for @common_back_home.
   ///
   /// In en, this message translates to:
@@ -160,7 +172,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_api_base_url_label.
   ///
   /// In en, this message translates to:
-  /// **'API Base URL'**
+  /// **'API Endpoint'**
   String get common_api_base_url_label;
 
   /// No description provided for @common_feature_flags_label.
@@ -178,7 +190,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_disabled.
   ///
   /// In en, this message translates to:
-  /// **'Disabled'**
+  /// **'MVP Locked'**
   String get common_disabled;
 
   /// No description provided for @home_page_title.
@@ -190,14 +202,56 @@ abstract class AppLocalizations {
   /// No description provided for @home_page_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.'**
+  /// **'Spatial Liquid Glass reading sanctuary — calm chrome, vivid stories.'**
   String get home_page_subtitle;
 
   /// No description provided for @home_routes_section_title.
   ///
   /// In en, this message translates to:
-  /// **'Route & Guard Matrix'**
+  /// **'Spatial Preview & Guard Matrix'**
   String get home_routes_section_title;
+
+  /// No description provided for @home_spotlight_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Experience Foundation'**
+  String get home_spotlight_title;
+
+  /// No description provided for @home_spotlight_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure white monochrome controls float over smoked glass so covers and pages stay vivid without glare.'**
+  String get home_spotlight_subtitle;
+
+  /// No description provided for @home_quick_actions_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Routes'**
+  String get home_quick_actions_title;
+
+  /// No description provided for @home_featured_card_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter 1 Free'**
+  String get home_featured_card_badge;
+
+  /// No description provided for @home_featured_card_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent Lanterns'**
+  String get home_featured_card_title;
+
+  /// No description provided for @home_featured_card_meta.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrated Series · Preview Card'**
+  String get home_featured_card_meta;
+
+  /// No description provided for @home_see_all_stories.
+  ///
+  /// In en, this message translates to:
+  /// **'See all stories'**
+  String get home_see_all_stories;
 
   /// No description provided for @home_open_stories_cta.
   ///
@@ -214,7 +268,7 @@ abstract class AppLocalizations {
   /// No description provided for @home_open_coming_soon_cta.
   ///
   /// In en, this message translates to:
-  /// **'Preview Locked Feature'**
+  /// **'Locked Feature'**
   String get home_open_coming_soon_cta;
 
   /// No description provided for @stories_page_title.
@@ -364,7 +418,7 @@ abstract class AppLocalizations {
   /// No description provided for @debug_role_switcher_label.
   ///
   /// In en, this message translates to:
-  /// **'DEV SESSION'**
+  /// **'Dev Role'**
   String get debug_role_switcher_label;
 }
 

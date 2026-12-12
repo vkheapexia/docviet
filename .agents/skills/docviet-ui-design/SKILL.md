@@ -3,52 +3,67 @@ name: docviet-ui-design
 description: >-
   Use this skill when designing or implementing any Flutter UI, ThemeData,
   shared design-system widgets, pages, dialogs, or reader HUD in DocViet.
-  Enforces default Dark theme, Liquid Glass / Spatial UI depth, sharp Neon
-  border accents, and strict zero border-radius (BorderRadius.zero). Kích hoạt
-  khi thiết kế giao diện, theme, component hoặc màn hình Flutter cho DocViet.
+  Enforces Apple HIG Liquid Glass & visionOS Spatial UI standards: Dark smoked
+  glass, Pure White Monochrome interactive accents, concentric superellipse
+  geometry, detached pill ornaments, directional specular rim lighting, and
+  strict separation between glass chrome and content platters. Kích hoạt khi
+  thiết kế giao diện, theme, component hoặc màn hình Flutter cho DocViet.
 ---
 
-# DocViet UI Design System (Dark · Liquid Glass · Spatial · Neon · Sharp 0px)
+# DocViet UI Design System (Apple Liquid Glass · visionOS Spatial UI · Pure White Monochrome)
 
-Quy chuẩn giao diện bắt buộc cho toàn bộ `frontend/` (Flutter Web/PWA & Mobile). Mọi widget dùng chung đặt tại `lib/core/widgets/`, cấu hình theme đặt tại `lib/app/theme/`.
+Quy chuẩn giao diện bắt buộc cho toàn bộ `frontend/` (Flutter Web/PWA & Mobile), xây dựng theo **Apple Human Interface Guidelines — Liquid Glass & visionOS Spatial Design**. Mọi widget dùng chung đặt tại `lib/core/widgets/`, cấu hình theme đặt tại `lib/app/theme/`.
 
-## 1. Năm nguyên tắc bất biến
+## 1. Sáu nguyên tắc cốt lõi
 
-1. **Mặc định tông Dark (`ThemeMode.dark`):**
-   - Nền canvas tối sâu (Obsidian/Void `#06070B` – `#0A0C14`), kết hợp các điểm sáng ambient mờ rất nhẹ phía sau để lớp kính có chiều sâu khúc xạ.
-   - Chữ giữ độ tương phản cao (WCAG AA `>= 4.5:1`), không dùng chữ xám quá chìm trên nền kính.
-2. **Strict `No border-radius` (`BorderRadius.zero`):**
-   - **Mọi thành phần đều góc vuông sắc nét (`0px`)**: `Card`, `Dialog`, `BottomSheet`, `Button`, `TextField`, `Chip`, `SnackBar`, `PopupMenu`, `Tooltip`, ảnh bìa, avatar, badge, skeleton loader.
-   - Dùng `ClipRect` (tuyệt đối **không** dùng `ClipRRect`), `BoxShape.rectangle` với `BorderRadius.zero`, và override toàn bộ Material 3 shape trong `ThemeData` về `RoundedRectangleBorder(borderRadius: BorderRadius.zero)`.
-3. **Liquid Glass (Kính lỏng):**
-   - Bề mặt nổi dùng `ClipRect` + `BackdropFilter(filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16))` kết hợp nền bán trong suốt (`alpha: 0.06–0.14`) và gradient phản quang nhẹ ở cạnh trên/trái (`specular highlight`).
-   - **Giới hạn hiệu năng Web/PWA:** Không đặt `BackdropFilter` bên trong các danh sách cuộn dày đặc (`GridView` truyện, list comment). Chỉ dùng `BackdropFilter` cho **AppBar/SideRail, Reader HUD nổi, Modal/Dialog, Toast, và Hero Card** (tối đa ~2–3 lớp blur đồng thời trên màn hình). Các card trong danh sách cuộn dùng bề mặt dark bán trong suốt giả kính (gradient + viền mảnh, không blur).
-4. **Spatial UI (Không gian đa lớp):**
-   - Phân tầng độ sâu rõ ràng trên trục Z: `Canvas` → `Base Surface` → `Elevated Glass Panel` → `Floating HUD / Modal`.
-   - Khoảng thở rộng (padding thoáng, grid rõ ràng), thanh điều hướng và thanh công cụ đọc truyện lơ lửng phía trên nội dung.
-5. **Neon Edge Accents (Viền Neon tiết chế):**
-   - Dùng viền sắc `1px`–`1.5px` kết hợp phát sáng (`BoxShadow` blur `10–16`, alpha `0.25–0.45`, `spreadRadius: 0`) cho **trạng thái active, focus, hover, CTA chính và cảnh báo** (`neonPrimary`, `neonSecondary`, `neonDanger`).
-   - Trạng thái tĩnh/không active chỉ dùng viền hairline tối mờ (`white` alpha `0.10–0.16`) để tránh rối mắt và giữ sự tập trung vào nội dung truyện.
+1. **Dark Smoked Glass & Pure White Monochrome (visionOS thuần):**
+   - Giao diện mặc định ở tông Dark (`ThemeMode.dark`) trên nền **Ambient Warm Obsidian Backdrop** có quầng sáng ấm khuếch tán mềm phía sau để lớp kính mờ có nguồn sáng thật để khúc xạ.
+   - Chữ và icon trên kính dùng thang trắng độ tương phản cao (`white @ 95%`, `white @ 64%`, `white @ 42%`, đảm bảo WCAG AA `>= 4.5:1`).
+   - Trạng thái active, CTA chính và tab đang chọn trên ornament dùng **Pure White Monochrome** (nền trắng thuần `#FFFFFF` kết hợp chữ/icon đen obsidian `#0E0D0C` và quầng sáng trắng mềm) thay vì màu neon sặc sỡ. Nhờ chrome kính trung tính, **ảnh bìa truyện và tranh minh họa** luôn là điểm nhấn màu sắc rực rỡ nhất.
+   - Màu ngữ nghĩa (`success`, `warning`, `danger`) chỉ dùng tiết chế cho trạng thái hệ thống, cảnh báo `Mature18Plus` hoặc báo lỗi.
+2. **Concentricity & Continuous Curvature (Đường cong đồng tâm & Capsule):**
+   - Toàn bộ bề mặt dùng đường cong liên tục (**Superellipse / Squircle** qua `ClipRSuperellipse` / `RoundedSuperellipseBorder`) và **Capsule (`StadiumBorder`) / Circle** cho nút bấm, thanh công cụ nổi, avatar, chip.
+   - Áp dụng quy luật bán kính đồng tâm: $R_{\text{inner}} = \max(8, R_{\text{outer}} - \text{padding})$:
+     - Cửa sổ chính (`Window`): `28px`
+     - Platter bên trong (`Platter`): `20px`
+     - Thẻ con (`Card`): `16px`
+     - Ô nhập / điều khiển nhỏ (`Control`): `12px` – `14px`
+     - Thanh ornament, nút bấm chính, badge, chip (`Pill`): `999px` (capsule / hình tròn)
+3. **Spatial Layout & Detached Ornaments (Không gian đa lớp & Thanh nổi tách rời):**
+   - Phân tầng trục Z rõ ràng: `Ambient Backdrop` → `Primary Liquid Glass Window` → `Inner Tonal Platters` → `Detached Floating Pill Ornaments` → `Modal Glass Dialog / Sheet`.
+   - **Desktop Web (`>= 840px`):** Thanh **Top Floating Pill Ornament** lơ lửng phía trên và thanh **Left Floating Vertical Pill Ornament** (gồm các nút icon tròn không viền) tách rời bên trái cửa sổ kính trung tâm.
+   - **Mobile Web / PWA (`< 840px`):** Top Glass Bar gọn nhẹ + **Bottom Floating Pill Ornament** tôn trọng `MediaQuery.padding` (safe area).
+4. **No "Glass on Glass" (Không xếp kính blur chồng kính blur):**
+   - Theo Apple HIG và giới hạn hiệu năng Flutter Web/PWA, chỉ tối đa **2–3 bề mặt nổi tầng ngoài** dùng `BackdropFilter(ImageFilter.blur)`: *Primary Spatial Window*, *Top Floating Ornament*, *Side/Bottom Floating Ornament* (và *Modal Dialog* khi mở).
+   - Tuyệt đối **không đặt `BackdropFilter` bên trong các thẻ con, `ListView`, `GridView`** hay lồng kính mờ trong kính mờ. Mọi khối nội dung bên trong cửa sổ dùng **`SpatialPlatter`** bán trong suốt không blur:
+     - `SpatialPlatterTone.elevated`: `white @ 8–10%` (khối thông tin, KPI, thẻ nổi nhẹ).
+     - `SpatialPlatterTone.recessed`: `black @ 24–30%` (vùng biểu đồ, danh sách truyện, ô nhập liệu lõm sâu).
+5. **Directional Specular Rim Lighting (Viền ánh sáng khúc xạ tự nhiên):**
+   - Cửa sổ kính và các ornament sử dụng viền mảnh `1px–1.25px` vẽ bằng `CustomPainter` với gradient định hướng (sáng nhẹ góc trên-trái `white @ 36%`, dịu dần thân kính `white @ 8%`, hồi nhẹ góc dưới-phải `white @ 16%`) kèm bóng đổ ambient mềm, rộng.
+   - Trên ornament, nút icon không cần viền cứng khi tĩnh (borderless); chỉ nâng luminance (`white @ 14–20%`) mượt trong `180ms` (`Curves.easeOutCubic`) khi hover/focus, hoặc chuyển sang **Pure White Pill** khi active.
+6. **Accessibility & Bảo vệ trải nghiệm Đọc truyện (`features/reader/`):**
+   - Hỗ trợ **Reduce Motion** (`MediaQuery.disableAnimationsOf(context)`) và **Reduce Transparency** (fallback sang bề mặt tối đặc độ tương phản cao).
+   - Tap target tối thiểu `44×44` (khuyến nghị `48×48` cho nút tròn trên ornament).
+   - **Chapter Reader:** Khung đọc trang truyện (`PageView` ảnh/text/embed) bắt buộc dùng nền tối trung tính thuần (`#0A0A0B`) để **không làm sai màu tranh** hoặc ảnh hưởng bộ lọc B&W; chỉ thanh điều khiển đọc nổi (*Floating Reader Ornament*) dùng `LiquidGlassSurface` và ẩn/hiện khi chạm.
 
 ## 2. Quy trình áp dụng khi tạo UI / Feature
 
 1. **Kiểm tra Theme & Tokens trước:**
-   - Đọc mẫu token và cấu hình `ThemeData` tại [design-tokens.md](./references/design-tokens.md).
-   - Dùng semantic token từ `ThemeExtension` (`DocVietColors`, `DocVietGlass`) thay vì hardcode mã màu trong page/widget.
-2. **Tái sử dụng Primitives ở `lib/core/widgets/`:**
-   - Mọi khung kính, nút neon, ô nhập, dialog góc vuông đều phải dùng component chung (`GlassPanel`, `NeonButton`, `SharpTextField`, `SharpDialog`). Nếu chưa có, tạo mới ở `lib/core/widgets/` trước rồi mới dùng trong `features/`.
-3. **Bảo vệ trải nghiệm Đọc truyện (`features/reader/`):**
-   - Khung đọc trang truyện (`PageView` ảnh/text/embed) giữ nền tối thuần trung tính để **không làm sai màu tranh** hoặc ảnh hưởng bộ lọc B&W.
-   - Các điều khiển đọc (thanh chuyển chương, nút B&W, nhạc nền, bình luận) thiết kế dạng **Spatial Floating Glass HUD** có viền neon mảnh và hỗ trợ ẩn/hiện khi chạm.
-4. **Hỗ trợ Desktop Web + Mobile Web:**
-   - Hỗ trợ trạng thái hover/focus bằng `MouseRegion` / `Focus` (tăng độ sáng viền neon mượt trong `150–200ms`, `Curves.easeOutCubic`).
-   - Đảm bảo tap target tối thiểu `44x44` trên mobile web và tôn trọng `MediaQuery.padding` (safe area).
+   - Đọc bảng màu, bán kính đồng tâm và code mẫu tại [design-tokens.md](./references/design-tokens.md).
+   - Luôn dùng semantic token từ `ThemeExtension` (`context.dvColors`, `context.dvGlass`), không hardcode mã màu trong page/widget.
+2. **Tái sử dụng Primitives tại `lib/core/widgets/`:**
+   - Tầng ngoài (blur): `LiquidGlassSurface` (Window, Ornaments, Modal).
+   - Tầng trong cửa sổ (no blur): `SpatialPlatter` (`elevated` / `recessed`).
+   - Điều khiển tương tác: `GlassButton` (capsule `primary`/`glass`/`ghost`), `GlassIconButton` (tròn `44–48px`), `GlassTextField`, `GlassDialog`.
+   - Khung ứng dụng: `AppShellScaffold` (Ambient backdrop + Detached Ornaments + Centered Glass Window).
+3. **Hiệu năng Web/PWA:**
+   - Bọc nền Ambient Backdrop trong `RepaintBoundary`.
+   - Không tạo thêm `BackdropFilter` trong item của grid/list cuộn dài.
 
 ## 3. Checklist kiểm tra trước khi hoàn tất UI
 
-- [ ] Toàn bộ widget mới/sửa đều không có góc bo tròn (`BorderRadius.zero`, không dùng `ClipRRect`, `CircleAvatar`, `StadiumBorder`).
-- [ ] Giao diện mặc định hiển thị ở Dark mode; text và icon đọc rõ trên nền kính.
-- [ ] Không lạm dụng `BackdropFilter` trong item của `ListView`/`GridView` dài.
-- [ ] Viền neon chỉ nhấn vào interactive/active state, không làm chói toàn màn hình.
-- [ ] Chạy `flutter analyze` và `flutter test` (kèm golden/widget test cho component mới) đều xanh.
-
+- [ ] Giao diện tuân thủ Dark Smoked Glass & **Pure White Monochrome** cho active/CTA; không dùng viền neon gắt hay góc vuông `0px` cứng.
+- [ ] Hình học đồng tâm (Superellipse `28 → 20 → 16 → 12`, Capsule/Circle cho nút & ornament).
+- [ ] Không vi phạm **Glass on Glass**: không đặt `BackdropFilter` lồng trong `LiquidGlassSurface` hoặc trong item của `ListView`/`GridView`.
+- [ ] Chữ trắng/xám đọc rõ trên kính (WCAG AA `>= 4.5:1`); tap target tối thiểu `44×44`; tôn trọng `SafeArea` và `disableAnimationsOf`.
+- [ ] Chạy `dart format`, `flutter analyze` và `flutter test` đều xanh.

@@ -1,132 +1,129 @@
-# DocViet Design Tokens & Flutter Patterns
+# DocViet Design Tokens & Flutter Patterns (Apple Liquid Glass · visionOS Spatial UI)
 
 Tài liệu tham khảo nhanh cho `lib/app/theme/` và `lib/core/widgets/`.
 
-## 1. Bảng màu chuẩn (Dark + Neon)
+## 1. Bảng màu chuẩn (Dark Smoked Glass · Pure White Monochrome)
 
-| Nhóm | Token | Giá trị gợi ý | Dùng cho |
+| Nhóm | Token | Giá trị | Dùng cho |
 | :--- | :--- | :--- | :--- |
-| Canvas | `bgCanvas` | `#06070B` | Nền gốc toàn app, reader canvas |
-| Surface | `bgSurface` | `#0D1018` | Nền card tĩnh trong grid/list |
-| Glass | `glassTint` | `#FFFFFF` @ `7%`–`12%` | Lớp nền bán trong suốt cho Liquid Glass |
-| Glass Specular | `glassSpecular` | `#FFFFFF` @ `18%` → `0%` | Gradient phản quang cạnh trên/trái |
-| Border tĩnh | `borderSubtle` | `#FFFFFF` @ `12%` | Viền hairline mặc định |
-| Neon chính | `neonPrimary` | `#00F0FF` (Electric Cyan) | Focus, active tab, CTA chính, progress |
-| Neon phụ | `neonSecondary` | `#C04BFF` (Neon Violet) | Badge VIP/Creator, accent phụ, gradient viền |
-| Neon cảnh báo | `neonDanger` | `#FF2E63` | Lỗi, báo cáo, cảnh báo `Mature18Plus` |
-| Neon thành công | `neonSuccess` | `#00F59B` | Published, trạng thái xác nhận |
-| Text chính | `textPrimary` | `#F4F6FB` | Tiêu đề, nội dung chính |
-| Text phụ | `textSecondary` | `#94A0B8` | Metadata, mô tả, placeholder |
+| Canvas | `bgCanvas` | `#0B0A09` | Nền gốc toàn app (obsidian ấm sâu) |
+| Reader Canvas | `bgReaderCanvas` | `#0A0A0B` | Nền đọc truyện trung tính (không lệch màu tranh/B&W) |
+| Ambient Warm | `ambientWarm` | `#D48C4E` @ `26%` | Quầng sáng ấm phía trên-giữa để kính khúc xạ |
+| Ambient Amber | `ambientAmber` | `#8F5528` @ `22%` | Quầng sáng ấm góc dưới-trái |
+| Ambient Cool | `ambientCool` | `#233348` @ `24%` | Chiều sâu bóng tối lạnh cân bằng góc đối diện |
+| Primary Accent | `accentPrimary` | `#FFFFFF` | Pure White Monochrome: CTA chính, active pill, focus ring |
+| On Primary Accent | `onAccentPrimary` | `#0E0D0C` | Chữ / icon đặt trên nền Pure White |
+| Platter Elevated | `platterElevated` | `#FFFFFF` @ `9%` | Thẻ / KPI strip nổi nhẹ bên trong cửa sổ (no blur) |
+| Platter Recessed | `platterRecessed` | `#000000` @ `28%` | Vùng nội dung lõm, biểu đồ, ô input (no blur) |
+| Control Fill | `controlFill` | `#FFFFFF` @ `13%` | Nút tròn / capsule glass ở trạng thái tĩnh |
+| Control Hover | `controlHover` | `#FFFFFF` @ `22%` | Hover / focus trên kính |
+| Hairline Border | `borderSubtle` | `#FFFFFF` @ `11%` | Viền phân tách siêu mảnh cho platter |
+| Text Primary | `textPrimary` | `#FFFFFF` @ `95%` | Tiêu đề, nội dung chính (vibrancy cao) |
+| Text Secondary | `textSecondary` | `#FFFFFF` @ `64%` | Mô tả, metadata, nhãn phụ |
+| Text Muted | `textMuted` | `#FFFFFF` @ `42%` | Placeholder, timestamp |
+| Semantic Success | `semanticSuccess` | `#4ADE80` | Trạng thái Published / Online |
+| Semantic Warning | `semanticWarning` | `#FBBF24` | Trạng thái Draft / Cảnh báo nhẹ |
+| Semantic Danger | `semanticDanger` | `#FF5C77` | Lỗi, Ban, cảnh báo `Mature18Plus` |
 
-## 2. Khóa `BorderRadius.zero` trong `ThemeData`
+## 2. Hệ hình học đồng tâm (Concentric Superellipse & Capsule)
 
-Luôn đặt shape về vuông tuyệt đối trong `ThemeData` (`lib/app/theme/app_theme.dart`):
+Công thức chuẩn Apple HIG: $R_{\text{inner}} = \max(8, R_{\text{outer}} - \text{padding})$.
 
-```dart
-const sharpShape = RoundedRectangleBorder(borderRadius: BorderRadius.zero);
+| Tầng | Token | Bán kính (`px`) | Hình dạng Flutter |
+| :--- | :--- | :---: | :--- |
+| Primary Spatial Window / Modal | `radiusWindow` | `28` | `ClipRSuperellipse` / `RoundedSuperellipseBorder` |
+| Inner Platter (KPI / Card lớn) | `radiusPlatter` | `20` | `RoundedSuperellipseBorder` |
+| Sub-card / Story Card | `radiusCard` | `16` | `RoundedSuperellipseBorder` |
+| Input / Compact Control | `radiusControl` | `14` | `RoundedSuperellipseBorder` |
+| Ornaments, Buttons, Chips, Badges | `radiusPill` | `999` | `StadiumBorder` / `CircleBorder` |
 
-final darkTheme = ThemeData(
-  brightness: Brightness.dark,
-  useMaterial3: true,
-  scaffoldBackgroundColor: const Color(0xFF06070B),
-  cardTheme: const CardThemeData(shape: sharpShape, elevation: 0),
-  dialogTheme: const DialogThemeData(shape: sharpShape),
-  bottomSheetTheme: const BottomSheetThemeData(shape: sharpShape),
-  chipTheme: const ChipThemeData(shape: sharpShape),
-  snackBarTheme: const SnackBarThemeData(shape: sharpShape),
-  popupMenuTheme: const PopupMenuThemeData(shape: sharpShape),
-  tooltipTheme: const TooltipThemeData(
-    decoration: BoxDecoration(
-      color: Color(0xE60D1018),
-      border: Border.fromBorderSide(BorderSide(color: Color(0x6600F0FF))),
-      borderRadius: BorderRadius.zero,
-    ),
-  ),
-  elevatedButtonTheme: ElevatedButtonThemeData(
-    style: ElevatedButton.styleFrom(shape: sharpShape),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(shape: sharpShape),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(shape: sharpShape),
-  ),
-  inputDecorationTheme: const InputDecorationTheme(
-    border: OutlineInputBorder(borderRadius: BorderRadius.zero),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.zero,
-      borderSide: BorderSide(color: Color(0x1FFFFFFF)),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.zero,
-      borderSide: BorderSide(color: Color(0xFF00F0FF), width: 1.5),
-    ),
-  ),
-);
-```
+## 3. Token vật lý kính (`DocVietGlass`)
 
-## 3. Mẫu Widget `GlassPanel` (Liquid Glass + Neon Edge, 0px Radius)
+| Token | Giá trị | Ghi chú |
+| :--- | :--- | :--- |
+| `windowBlurSigma` | `28.0` | Độ mờ Gaussian cho Primary Window & Modal |
+| `ornamentBlurSigma` | `24.0` | Độ mờ cho Top / Side / Bottom Floating Ornaments |
+| `windowTintTop` | `#2B2724` @ `54%` | Lớp smoked glass phía trên bắt ánh sáng ấm |
+| `windowTintBottom` | `#161413` @ `66%` | Lớp smoked glass phía dưới đầm mắt |
+| `ornamentTint` | `#24211F` @ `62%` | Lớp kính nổi cho thanh công cụ rời |
+| `specularTopLeft` | `#FFFFFF` @ `38%` | Viền ánh sáng mạnh nhất góc trên-trái |
+| `specularMid` | `#FFFFFF` @ `8%` | Chuyển mượt quanh thân kính |
+| `specularBottomRight` | `#FFFFFF` @ `18%` | Ánh sáng phản xạ phụ góc đối diện |
+| `solidFallback` | `#1C1A19` | Nền đặc khi bật `reduceTransparency` |
+
+## 4. Mẫu kiến trúc `LiquidGlassSurface` + Directional Specular Rim
 
 ```dart
-class GlassPanel extends StatelessWidget {
-  const GlassPanel({
+class LiquidGlassSurface extends StatelessWidget {
+  const LiquidGlassSurface({
     required this.child,
     super.key,
-    this.enableBlur = true,
-    this.isActive = false,
-    this.neonColor = const Color(0xFF00F0FF),
-    this.padding = const EdgeInsets.all(16),
+    this.borderRadius = 28,
+    this.blurSigma = 28,
+    this.padding = const EdgeInsets.all(20),
+    this.reduceTransparency = false,
   });
 
   final Widget child;
-  final bool enableBlur;
-  final bool isActive;
-  final Color neonColor;
+  final double borderRadius;
+  final double blurSigma;
   final EdgeInsetsGeometry padding;
+  final bool reduceTransparency;
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-        isActive ? neonColor : Colors.white.withValues(alpha: 0.14);
-
-    final content = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.zero,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white.withValues(alpha: 0.12),
-            Colors.white.withValues(alpha: 0.04),
-          ],
+    final radius = BorderRadius.circular(borderRadius);
+    final body = CustomPaint(
+      foregroundPainter: _SpecularRimPainter(borderRadius: borderRadius),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: reduceTransparency
+                ? const [Color(0xFF1F1D1C), Color(0xFF171514)]
+                : const [Color(0x8A2B2724), Color(0xA8161413)],
+          ),
         ),
-        border: Border.all(
-          color: borderColor,
-          width: isActive ? 1.5 : 1.0,
-        ),
-        boxShadow: isActive
-            ? [
-                BoxShadow(
-                  color: neonColor.withValues(alpha: 0.28),
-                  blurRadius: 14,
-                  spreadRadius: 0,
-                ),
-              ]
-            : null,
+        child: Padding(padding: padding, child: child),
       ),
-      child: child,
     );
 
-    if (!enableBlur) return content;
+    if (reduceTransparency) {
+      return ClipRSuperellipse(borderRadius: radius, child: body);
+    }
 
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-        child: content,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x66000000),
+            blurRadius: 40,
+            offset: Offset(0, 20),
+          ),
+        ],
+      ),
+      child: ClipRSuperellipse(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+          child: body,
+        ),
       ),
     );
   }
 }
 ```
 
+## 5. Mẫu `SpatialPlatter` (Container bên trong Window — Không Blur)
+
+Dùng cho mọi card, danh sách, KPI bar, biểu đồ bên trong `LiquidGlassSurface` để tránh xếp kính chồng kính (*No Glass on Glass*):
+
+```dart
+enum SpatialPlatterTone { elevated, recessed }
+
+// elevated: white @ 9%, hairline white @ 11%
+// recessed: black @ 28%, hairline white @ 7%
+```
