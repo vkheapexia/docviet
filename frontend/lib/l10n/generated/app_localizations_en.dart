@@ -70,10 +70,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_feature_flags_label => 'Feature Flags';
 
   @override
+  String get common_language_label => 'Language';
+
+  @override
   String get common_enabled => 'Enabled';
 
   @override
   String get common_disabled => 'MVP Locked';
+
+  @override
+  String get locale_switcher_tooltip => 'Switch language';
+
+  @override
+  String get locale_en_short => 'EN';
+
+  @override
+  String get locale_vi_short => 'VI';
+
+  @override
+  String get locale_en_name => 'English';
+
+  @override
+  String get locale_vi_name => 'Vietnamese';
 
   @override
   String get home_page_title => 'Discover Stories';
@@ -220,4 +238,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debug_role_switcher_label => 'Dev Role';
+
+  @override
+  String get error_network_unavailable =>
+      'Unable to reach DocViet. Check your internet connection and try again.';
+
+  @override
+  String get error_request_timeout =>
+      'The request took too long to respond. Please try again.';
+
+  @override
+  String get error_request_cancelled => 'The request was cancelled.';
+
+  @override
+  String get error_validation_failed =>
+      'Some entered details are invalid. Please review and try again.';
+
+  @override
+  String get error_invalid_request => 'The request format is invalid.';
+
+  @override
+  String get error_auth_required => 'Please sign in to continue.';
+
+  @override
+  String get error_auth_token_reused =>
+      'Your session was revoked for security reasons. Please sign in again.';
+
+  @override
+  String get error_forbidden =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get error_chapter_locked =>
+      'This chapter is currently locked for your account.';
+
+  @override
+  String get error_age_confirmation_required =>
+      'Age confirmation (18+) is required before reading this story.';
+
+  @override
+  String get error_resource_not_found =>
+      'The requested item could not be found.';
+
+  @override
+  String get error_story_not_found =>
+      'This story could not be found or is no longer available.';
+
+  @override
+  String get error_conflict =>
+      'This action conflicts with the current state of the resource.';
+
+  @override
+  String get error_chapter_number_taken =>
+      'This chapter number is already used in the story.';
+
+  @override
+  String get error_chapter_already_published =>
+      'This chapter has already been published.';
+
+  @override
+  String get error_stale_version =>
+      'This item was updated elsewhere. Refresh to load the latest version.';
+
+  @override
+  String get error_rate_limited =>
+      'You are making requests too quickly. Please wait a moment and try again.';
+
+  @override
+  String error_rate_limited_with_retry(int seconds) {
+    return 'Too many requests. Please try again in $seconds seconds.';
+  }
+
+  @override
+  String get error_internal_server =>
+      'Something went wrong on our side. Please try again later.';
+
+  @override
+  String get error_unexpected =>
+      'An unexpected error occurred. Please try again.';
+
+  @override
+  String error_trace_id(String traceId) {
+    return 'Reference ID: $traceId';
+  }
+
+  @override
+  String get error_field_required => 'This field is required.';
+
+  @override
+  String get error_field_invalid => 'This value is invalid.';
+
+  @override
+  String get error_field_story_title_required => 'Please enter a story title.';
 }

@@ -47,23 +47,27 @@ class _GlassButtonState extends State<GlassButton> {
     final isEnabled = widget.onPressed != null;
     final isHighlighted = isEnabled && (_isHovered || _isFocused);
 
-    final (background, foreground, borderColor, shadows) = switch (widget
-        .variant) {
+    final (
+      background,
+      foreground,
+      borderColor,
+      shadows,
+    ) = switch (widget.variant) {
       GlassButtonVariant.primary => (
         isEnabled
             ? (isHighlighted
-                ? colors.accentPrimary
-                : colors.accentPrimary.withValues(alpha: 0.94))
+                  ? colors.accentPrimary
+                  : colors.accentPrimary.withValues(alpha: 0.94))
             : colors.controlFill,
         isEnabled ? colors.onAccentPrimary : colors.textMuted,
         Colors.transparent,
         isEnabled && isHighlighted
             ? <BoxShadow>[
-              BoxShadow(
-                color: colors.accentPrimary.withValues(alpha: 0.24),
-                blurRadius: 18,
-              ),
-            ]
+                BoxShadow(
+                  color: colors.accentPrimary.withValues(alpha: 0.24),
+                  blurRadius: 18,
+                ),
+              ]
             : null,
       ),
       GlassButtonVariant.glass => (
@@ -97,17 +101,17 @@ class _GlassButtonState extends State<GlassButton> {
       child: Focus(
         onFocusChange: (focused) => setState(() => _isFocused = focused),
         child: MouseRegion(
-          cursor:
-              isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+          cursor: isEnabled
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
           onEnter: (_) => setState(() => _isHovered = true),
           onExit: (_) => setState(() => _isHovered = false),
           child: GestureDetector(
             onTap: widget.onPressed,
             child: AnimatedContainer(
-              duration:
-                  disableMotion
-                      ? Duration.zero
-                      : const Duration(milliseconds: 180),
+              duration: disableMotion
+                  ? Duration.zero
+                  : const Duration(milliseconds: 180),
               curve: Curves.easeOutCubic,
               constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               width: widget.expand ? double.infinity : null,
@@ -118,8 +122,9 @@ class _GlassButtonState extends State<GlassButton> {
                 shadows: shadows,
               ),
               child: Row(
-                mainAxisSize:
-                    widget.expand ? MainAxisSize.max : MainAxisSize.min,
+                mainAxisSize: widget.expand
+                    ? MainAxisSize.max
+                    : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   if (widget.icon != null) ...<Widget>[
@@ -130,10 +135,9 @@ class _GlassButtonState extends State<GlassButton> {
                     widget.label,
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: foreground,
-                      fontWeight:
-                          widget.variant == GlassButtonVariant.primary
-                              ? FontWeight.w600
-                              : FontWeight.w500,
+                      fontWeight: widget.variant == GlassButtonVariant.primary
+                          ? FontWeight.w600
+                          : FontWeight.w500,
                     ),
                   ),
                 ],
@@ -180,31 +184,28 @@ class _GlassIconButtonState extends State<GlassIconButton> {
     final isEnabled = widget.onPressed != null;
     final isHighlighted = isEnabled && (_isHovered || _isFocused);
 
-    final background =
-        widget.isActive
-            ? colors.accentPrimary
-            : isHighlighted
-            ? colors.controlHover
-            : widget.filled
-            ? colors.controlFill
-            : Colors.transparent;
+    final background = widget.isActive
+        ? colors.accentPrimary
+        : isHighlighted
+        ? colors.controlHover
+        : widget.filled
+        ? colors.controlFill
+        : Colors.transparent;
 
-    final iconColor =
-        widget.isActive
-            ? colors.onAccentPrimary
-            : isEnabled
-            ? (isHighlighted ? colors.textPrimary : colors.textSecondary)
-            : colors.textMuted;
+    final iconColor = widget.isActive
+        ? colors.onAccentPrimary
+        : isEnabled
+        ? (isHighlighted ? colors.textPrimary : colors.textSecondary)
+        : colors.textMuted;
 
-    final shadows =
-        widget.isActive
-            ? <BoxShadow>[
-              BoxShadow(
-                color: colors.accentPrimary.withValues(alpha: 0.28),
-                blurRadius: 16,
-              ),
-            ]
-            : null;
+    final shadows = widget.isActive
+        ? <BoxShadow>[
+            BoxShadow(
+              color: colors.accentPrimary.withValues(alpha: 0.28),
+              blurRadius: 16,
+            ),
+          ]
+        : null;
 
     return Tooltip(
       message: widget.tooltip,
@@ -216,27 +217,26 @@ class _GlassIconButtonState extends State<GlassIconButton> {
         child: Focus(
           onFocusChange: (focused) => setState(() => _isFocused = focused),
           child: MouseRegion(
-            cursor:
-                isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+            cursor: isEnabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic,
             onEnter: (_) => setState(() => _isHovered = true),
             onExit: (_) => setState(() => _isHovered = false),
             child: GestureDetector(
               onTap: widget.onPressed,
               child: AnimatedContainer(
-                duration:
-                    disableMotion
-                        ? Duration.zero
-                        : const Duration(milliseconds: 180),
+                duration: disableMotion
+                    ? Duration.zero
+                    : const Duration(milliseconds: 180),
                 curve: Curves.easeOutCubic,
                 width: widget.size,
                 height: widget.size,
                 decoration: ShapeDecoration(
                   color: background,
                   shape: CircleBorder(
-                    side:
-                        widget.filled && !widget.isActive
-                            ? BorderSide(color: colors.borderSubtle)
-                            : BorderSide.none,
+                    side: widget.filled && !widget.isActive
+                        ? BorderSide(color: colors.borderSubtle)
+                        : BorderSide.none,
                   ),
                   shadows: shadows,
                 ),

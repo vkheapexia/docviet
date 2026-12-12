@@ -32,14 +32,12 @@ GoRouter appRouter(Ref ref) {
     routes: <RouteBase>[
       GoRoute(
         path: RoutePaths.login,
-        builder:
-            (context, state) =>
-                LoginSkeletonPage(fromPath: state.uri.queryParameters['from']),
+        builder: (context, state) =>
+            LoginSkeletonPage(fromPath: state.uri.queryParameters['from']),
       ),
       ShellRoute(
-        builder:
-            (context, state, child) =>
-                AppShellScaffold(currentPath: state.uri.path, child: child),
+        builder: (context, state, child) =>
+            AppShellScaffold(currentPath: state.uri.path, child: child),
         routes: <RouteBase>[
           GoRoute(
             path: RoutePaths.home,
@@ -84,11 +82,10 @@ GoRouter appRouter(Ref ref) {
         ],
       ),
     ],
-    errorBuilder:
-        (context, state) => AppShellScaffold(
-          currentPath: state.uri.path,
-          child: const NotFoundSkeletonPage(),
-        ),
+    errorBuilder: (context, state) => AppShellScaffold(
+      currentPath: state.uri.path,
+      child: const NotFoundSkeletonPage(),
+    ),
   );
 
   ref.onDispose(router.dispose);
