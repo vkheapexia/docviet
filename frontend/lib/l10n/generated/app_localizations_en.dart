@@ -36,12 +36,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nav_coming_soon => 'Coming Soon';
 
   @override
-  String get nav_locked_preview => 'Locked';
+  String get nav_locked_preview => 'Locked Preview';
 
   @override
-  String top_bar_route_hint(String path) {
-    return 'docviet.app$path';
-  }
+  String get nav_section_discover => 'Discover';
+
+  @override
+  String get nav_section_workspace => 'Workspace';
+
+  @override
+  String get nav_section_preview => 'MVP Flags';
+
+  @override
+  String get nav_collapse_sidebar => 'Collapse sidebar';
+
+  @override
+  String get nav_expand_sidebar => 'Expand sidebar';
+
+  @override
+  String get top_bar_search_placeholder =>
+      'Search stories, genres, chapters...';
 
   @override
   String get common_back_home => 'Back to Home';
@@ -66,35 +80,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_page_subtitle =>
-      'Spatial Liquid Glass reading sanctuary — calm chrome, vivid stories.';
+      'Full-bleed Liquid Glass reading sanctuary — calm floating controls, edge-to-edge stories.';
 
   @override
-  String get home_routes_section_title => 'Spatial Preview & Guard Matrix';
+  String get home_hero_badge => 'Featured · Chapter 1 Free';
 
   @override
-  String get home_spotlight_title => 'Reading Experience Foundation';
+  String get home_hero_title => 'Silent Lanterns';
 
   @override
-  String get home_spotlight_subtitle =>
-      'Pure white monochrome controls float over smoked glass so covers and pages stay vivid without glare.';
+  String get home_hero_synopsis =>
+      'An illustrated nocturnal anthology with interactive speech bubbles and ambient score. Built to let artwork breathe edge-to-edge beneath floating Liquid Glass controls.';
 
   @override
-  String get home_quick_actions_title => 'Quick Routes';
+  String get home_shelf_weekly_title => 'Top Weekly';
 
   @override
-  String get home_featured_card_badge => 'Chapter 1 Free';
+  String get home_shelf_weekly_subtitle =>
+      'Adaptive multi-column shelf — expands fluidly across desktop and ultrawide screens.';
 
   @override
-  String get home_featured_card_title => 'Silent Lanterns';
+  String get home_shelf_status_title => 'Foundation Diagnostics';
 
   @override
-  String get home_featured_card_meta => 'Illustrated Series · Preview Card';
+  String home_story_chapter_meta(int count) {
+    return 'Ch. $count · Free Preview';
+  }
+
+  @override
+  String get home_story_sample_1 => 'Silent Lanterns';
+
+  @override
+  String get home_story_sample_2 => 'Paper Cranes at Dusk';
+
+  @override
+  String get home_story_sample_3 => 'Monsoon Courtyard';
+
+  @override
+  String get home_story_sample_4 => 'Glass Harbor';
+
+  @override
+  String get home_story_sample_5 => 'Echoes of Hue';
+
+  @override
+  String get home_story_sample_6 => 'Night Train North';
 
   @override
   String get home_see_all_stories => 'See all stories';
 
   @override
-  String get home_open_stories_cta => 'Browse Stories';
+  String get home_open_stories_cta => 'Start Reading';
 
   @override
   String get home_open_studio_cta => 'Open Studio';

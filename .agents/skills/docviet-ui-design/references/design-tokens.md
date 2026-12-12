@@ -1,4 +1,4 @@
-# DocViet Design Tokens & Flutter Patterns (Apple Liquid Glass · visionOS Spatial UI)
+# DocViet Design Tokens & Flutter Patterns (Apple Liquid Glass · Edge-to-Edge Spatial Web)
 
 Tài liệu tham khảo nhanh cho `lib/app/theme/` và `lib/core/widgets/`.
 
@@ -8,13 +8,13 @@ Tài liệu tham khảo nhanh cho `lib/app/theme/` và `lib/core/widgets/`.
 | :--- | :--- | :--- | :--- |
 | Canvas | `bgCanvas` | `#0B0A09` | Nền gốc toàn app (obsidian ấm sâu) |
 | Reader Canvas | `bgReaderCanvas` | `#0A0A0B` | Nền đọc truyện trung tính (không lệch màu tranh/B&W) |
-| Ambient Warm | `ambientWarm` | `#D48C4E` @ `26%` | Quầng sáng ấm phía trên-giữa để kính khúc xạ |
-| Ambient Amber | `ambientAmber` | `#8F5528` @ `22%` | Quầng sáng ấm góc dưới-trái |
-| Ambient Cool | `ambientCool` | `#233348` @ `24%` | Chiều sâu bóng tối lạnh cân bằng góc đối diện |
+| Ambient Warm | `ambientWarm` | `#D48C4E` @ `28%` | Ánh sáng ấm nền Hero để sidebar/topbar kính khúc xạ |
+| Ambient Amber | `ambientAmber` | `#8F5528` @ `22%` | Tầng sáng phụ tạo chiều sâu |
+| Ambient Cool | `ambientCool` | `#233348` @ `24%` | Bóng tối lạnh cân bằng tương phản |
 | Primary Accent | `accentPrimary` | `#FFFFFF` | Pure White Monochrome: CTA chính, active pill, focus ring |
 | On Primary Accent | `onAccentPrimary` | `#0E0D0C` | Chữ / icon đặt trên nền Pure White |
-| Platter Elevated | `platterElevated` | `#FFFFFF` @ `9%` | Thẻ / KPI strip nổi nhẹ bên trong cửa sổ (no blur) |
-| Platter Recessed | `platterRecessed` | `#000000` @ `28%` | Vùng nội dung lõm, biểu đồ, ô input (no blur) |
+| Platter Elevated | `platterElevated` | `#FFFFFF` @ `8%` | Thẻ nội dung / card nổi nhẹ trên canvas (no blur) |
+| Platter Recessed | `platterRecessed` | `#000000` @ `28%` | Khối nền lõm, thanh trạng thái, ô input (no blur) |
 | Control Fill | `controlFill` | `#FFFFFF` @ `13%` | Nút tròn / capsule glass ở trạng thái tĩnh |
 | Control Hover | `controlHover` | `#FFFFFF` @ `22%` | Hover / focus trên kính |
 | Hairline Border | `borderSubtle` | `#FFFFFF` @ `11%` | Viền phân tách siêu mảnh cho platter |
@@ -25,105 +25,35 @@ Tài liệu tham khảo nhanh cho `lib/app/theme/` và `lib/core/widgets/`.
 | Semantic Warning | `semanticWarning` | `#FBBF24` | Trạng thái Draft / Cảnh báo nhẹ |
 | Semantic Danger | `semanticDanger` | `#FF5C77` | Lỗi, Ban, cảnh báo `Mature18Plus` |
 
-## 2. Hệ hình học đồng tâm (Concentric Superellipse & Capsule)
+## 2. Hệ hình học đồng tâm & Layout Breakpoints
 
-Công thức chuẩn Apple HIG: $R_{\text{inner}} = \max(8, R_{\text{outer}} - \text{padding})$.
+Công thức Apple HIG: $R_{\text{inner}} = \max(8, R_{\text{outer}} - \text{padding})$.
 
-| Tầng | Token | Bán kính (`px`) | Hình dạng Flutter |
+| Tầng | Token | Giá trị | Hình dạng / Ghi chú |
 | :--- | :--- | :---: | :--- |
-| Primary Spatial Window / Modal | `radiusWindow` | `28` | `ClipRSuperellipse` / `RoundedSuperellipseBorder` |
-| Inner Platter (KPI / Card lớn) | `radiusPlatter` | `20` | `RoundedSuperellipseBorder` |
-| Sub-card / Story Card | `radiusCard` | `16` | `RoundedSuperellipseBorder` |
-| Input / Compact Control | `radiusControl` | `14` | `RoundedSuperellipseBorder` |
-| Ornaments, Buttons, Chips, Badges | `radiusPill` | `999` | `StadiumBorder` / `CircleBorder` |
+| Floating Sidebar / Modal | `radiusWindow` | `24–28px` | `ClipRSuperellipse` / `RoundedSuperellipseBorder` |
+| Hero / Large Platter | `radiusPlatter` | `20px` | `RoundedSuperellipseBorder` |
+| Story Cover / Card | `radiusCard` | `16px` | `RoundedSuperellipseBorder` |
+| Input / Compact Control | `radiusControl` | `14px` | `RoundedSuperellipseBorder` |
+| Toolbars, Buttons, Chips, Docks | `radiusPill` | `999px` | `StadiumBorder` / `CircleBorder` |
+
+### Adaptive Layout Rules (Apple HIG + Responsive Web)
+
+| Viewport | Điều hướng (Floating Glass Layer) | Vùng nội dung (Content Layer) |
+| :--- | :--- | :--- |
+| **Desktop (`>= 900px`)** | Floating Left Sidebar bám mép trái (`16px` inset, rộng `236px` mở rộng / `76px` thu gọn) + Floating Top Controls (`top: 16px`) | Tràn **100% viewport** phía sau kính; nội dung lưới truyện giãn số cột tự động (`maxCrossAxisExtent: 230`), chỉ text/form giới hạn `readableContentGuide` (`560–720px`). |
+| **Mobile / Compact (`< 900px`)** | Floating Top Compact Bar + Bottom Floating Pill Dock (`SafeArea`) | Tràn 100% chiều rộng, padding ngang `16px`, grid 2 cột. |
 
 ## 3. Token vật lý kính (`DocVietGlass`)
 
 | Token | Giá trị | Ghi chú |
 | :--- | :--- | :--- |
-| `windowBlurSigma` | `28.0` | Độ mờ Gaussian cho Primary Window & Modal |
-| `ornamentBlurSigma` | `24.0` | Độ mờ cho Top / Side / Bottom Floating Ornaments |
-| `windowTintTop` | `#2B2724` @ `54%` | Lớp smoked glass phía trên bắt ánh sáng ấm |
-| `windowTintBottom` | `#161413` @ `66%` | Lớp smoked glass phía dưới đầm mắt |
-| `ornamentTint` | `#24211F` @ `62%` | Lớp kính nổi cho thanh công cụ rời |
-| `specularTopLeft` | `#FFFFFF` @ `38%` | Viền ánh sáng mạnh nhất góc trên-trái |
+| `windowBlurSigma` | `28.0` | Độ mờ Gaussian cho Floating Sidebar & Modal |
+| `ornamentBlurSigma` | `24.0` | Độ mờ cho Floating Top Bar, Bottom Dock & Reader HUD |
+| `windowTintTop` | `#2B2724` @ `54%` | Lớp smoked glass phía trên |
+| `windowTintBottom` | `#161413` @ `66%` | Lớp smoked glass phía dưới |
+| `ornamentTintTop` | `#262321` @ `62%` | Lớp kính nổi cho toolbar/dock |
+| `specularTopLeft` | `#FFFFFF` @ `38%` | Viền ánh sáng định hướng góc trên-trái |
 | `specularMid` | `#FFFFFF` @ `8%` | Chuyển mượt quanh thân kính |
 | `specularBottomRight` | `#FFFFFF` @ `18%` | Ánh sáng phản xạ phụ góc đối diện |
-| `solidFallback` | `#1C1A19` | Nền đặc khi bật `reduceTransparency` |
-
-## 4. Mẫu kiến trúc `LiquidGlassSurface` + Directional Specular Rim
-
-```dart
-class LiquidGlassSurface extends StatelessWidget {
-  const LiquidGlassSurface({
-    required this.child,
-    super.key,
-    this.borderRadius = 28,
-    this.blurSigma = 28,
-    this.padding = const EdgeInsets.all(20),
-    this.reduceTransparency = false,
-  });
-
-  final Widget child;
-  final double borderRadius;
-  final double blurSigma;
-  final EdgeInsetsGeometry padding;
-  final bool reduceTransparency;
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(borderRadius);
-    final body = CustomPaint(
-      foregroundPainter: _SpecularRimPainter(borderRadius: borderRadius),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: reduceTransparency
-                ? const [Color(0xFF1F1D1C), Color(0xFF171514)]
-                : const [Color(0x8A2B2724), Color(0xA8161413)],
-          ),
-        ),
-        child: Padding(padding: padding, child: child),
-      ),
-    );
-
-    if (reduceTransparency) {
-      return ClipRSuperellipse(borderRadius: radius, child: body);
-    }
-
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 40,
-            offset: Offset(0, 20),
-          ),
-        ],
-      ),
-      child: ClipRSuperellipse(
-        borderRadius: radius,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-          child: body,
-        ),
-      ),
-    );
-  }
-}
-```
-
-## 5. Mẫu `SpatialPlatter` (Container bên trong Window — Không Blur)
-
-Dùng cho mọi card, danh sách, KPI bar, biểu đồ bên trong `LiquidGlassSurface` để tránh xếp kính chồng kính (*No Glass on Glass*):
-
-```dart
-enum SpatialPlatterTone { elevated, recessed }
-
-// elevated: white @ 9%, hairline white @ 11%
-// recessed: black @ 28%, hairline white @ 7%
-```
+| `solidFallbackTop` | `#23201E` | Nền đặc khi bật `reduceTransparency` |

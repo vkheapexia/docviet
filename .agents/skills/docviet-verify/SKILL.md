@@ -36,10 +36,10 @@ Chỉ chạy khi `backend/` đã có `.sln` / `.csproj`:
 Chỉ chạy khi `frontend/` đã có `pubspec.yaml`:
 1. Cập nhật dependency & kiểm tra code sinh ra không bị lệch:
    `flutter pub get`
-   `dart run build_runner build --delete-conflicting-outputs`
+   `dart run build_runner build`
    `flutter gen-l10n`
 2. Kiểm tra format & lint (`very_good_analysis`):
-   `dart format --set-exit-if-changed .`
+   `dart format --output=none --set-exit-if-changed .`
    `flutter analyze`
 3. Chạy test (Unit, Widget, Golden):
    `flutter test`
