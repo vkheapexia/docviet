@@ -5,6 +5,7 @@ import 'package:docviet_frontend/app/theme/docviet_glass.dart';
 import 'package:docviet_frontend/core/auth/auth_role.dart';
 import 'package:docviet_frontend/core/auth/session_controller.dart';
 import 'package:docviet_frontend/core/config/app_config_providers.dart';
+import 'package:docviet_frontend/core/config/locale_controller.dart';
 import 'package:docviet_frontend/core/widgets/app_shell_scaffold.dart';
 import 'package:docviet_frontend/core/widgets/glass_button.dart';
 import 'package:docviet_frontend/core/widgets/liquid_glass_surface.dart';
@@ -33,6 +34,7 @@ class HomeSkeletonPage extends ConsumerWidget {
     final insets = AppShellInsets.of(context);
     final env = ref.watch(appEnvProvider);
     final session = ref.watch(sessionControllerProvider);
+    final locale = ref.watch(localeControllerProvider);
 
     final hasAnyFlag =
         env.features.vipReader ||
@@ -144,20 +146,17 @@ class HomeSkeletonPage extends ConsumerWidget {
                     return Wrap(
                       spacing: spacing,
                       runSpacing: spacing,
-                      children:
-                          sampleStories.map((story) {
-                            return SizedBox(
-                              width: tileWidth,
-                              child: _StoryPreviewCard(
-                                title: story.title,
-                                meta: l10n.home_story_chapter_meta(
-                                  story.chapters,
-                                ),
-                                palette: story.palette,
-                                onTap: () => context.go(RoutePaths.stories),
-                              ),
-                            );
-                          }).toList(),
+                      children: sampleStories.map((story) {
+                        return SizedBox(
+                          width: tileWidth,
+                          child: _StoryPreviewCard(
+                            title: story.title,
+                            meta: l10n.home_story_chapter_meta(story.chapters),
+                            palette: story.palette,
+                            onTap: () => context.go(RoutePaths.stories),
+                          ),
+                        );
+                      }).toList(),
                     );
                   },
                 ),
@@ -195,10 +194,18 @@ class HomeSkeletonPage extends ConsumerWidget {
                       _DiagnosticChip(
                         icon: Icons.tune_rounded,
                         label: l10n.common_feature_flags_label,
+                        value: hasAnyFlag
+                            ? l10n.common_enabled
+                            : l10n.common_disabled,
+                      ),
+                      _DiagnosticChip(
+                        icon: Icons.language_rounded,
+                        label: l10n.common_language_label,
                         value:
-                            hasAnyFlag
-                                ? l10n.common_enabled
-                                : l10n.common_disabled,
+                            locale.languageCode ==
+                                SupportedAppLocales.vi.languageCode
+                            ? l10n.locale_vi_name
+                            : l10n.locale_en_name,
                       ),
                     ],
                   ),
@@ -412,18 +419,18 @@ class _StoryPreviewCardState extends State<_StoryPreviewCard> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
-          duration:
-              disableMotion ? Duration.zero : const Duration(milliseconds: 180),
+          duration: disableMotion
+              ? Duration.zero
+              : const Duration(milliseconds: 180),
           curve: Curves.easeOutCubic,
           decoration: ShapeDecoration(
             color: _isHovered ? colors.controlFill : colors.platterElevated,
             shape: RoundedSuperellipseBorder(
               borderRadius: BorderRadius.circular(glass.radiusCard),
               side: BorderSide(
-                color:
-                    _isHovered
-                        ? colors.accentPrimary.withValues(alpha: 0.28)
-                        : colors.borderSubtle,
+                color: _isHovered
+                    ? colors.accentPrimary.withValues(alpha: 0.28)
+                    : colors.borderSubtle,
               ),
             ),
           ),
@@ -721,36 +728,33 @@ class LoginSkeletonPage extends ConsumerWidget {
                           GlassButton(
                             label: l10n.auth_debug_sign_in_reader,
                             expand: true,
-                            onPressed:
-                                () => sessionController.signIn(
-                                  userId: 'debug-reader',
-                                  displayName: l10n.role_reader,
-                                  role: AuthRole.reader,
-                                ),
+                            onPressed: () => sessionController.signIn(
+                              userId: 'debug-reader',
+                              displayName: l10n.role_reader,
+                              role: AuthRole.reader,
+                            ),
                           ),
                           const SizedBox(height: 10),
                           GlassButton(
                             label: l10n.auth_debug_sign_in_creator,
                             variant: GlassButtonVariant.glass,
                             expand: true,
-                            onPressed:
-                                () => sessionController.signIn(
-                                  userId: 'debug-creator',
-                                  displayName: l10n.role_creator,
-                                  role: AuthRole.creator,
-                                ),
+                            onPressed: () => sessionController.signIn(
+                              userId: 'debug-creator',
+                              displayName: l10n.role_creator,
+                              role: AuthRole.creator,
+                            ),
                           ),
                           const SizedBox(height: 10),
                           GlassButton(
                             label: l10n.auth_debug_sign_in_admin,
                             variant: GlassButtonVariant.danger,
                             expand: true,
-                            onPressed:
-                                () => sessionController.signIn(
-                                  userId: 'debug-admin',
-                                  displayName: l10n.role_admin,
-                                  role: AuthRole.admin,
-                                ),
+                            onPressed: () => sessionController.signIn(
+                              userId: 'debug-admin',
+                              displayName: l10n.role_admin,
+                              role: AuthRole.admin,
+                            ),
                           ),
                         ],
                         const SizedBox(height: 14),

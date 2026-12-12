@@ -5,6 +5,7 @@ import 'package:docviet_frontend/core/auth/session_controller.dart';
 import 'package:docviet_frontend/core/auth/user_session.dart';
 import 'package:docviet_frontend/core/widgets/glass_button.dart';
 import 'package:docviet_frontend/core/widgets/liquid_glass_surface.dart';
+import 'package:docviet_frontend/core/widgets/locale_switcher.dart';
 import 'package:docviet_frontend/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -105,25 +106,23 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
         builder: (context, constraints) {
           final isDesktop =
               constraints.maxWidth >= AppShellScaffold.desktopBreakpoint;
-          final sidebarWidth =
-              _isSidebarCollapsed
-                  ? AppShellScaffold.collapsedSidebarWidth
-                  : AppShellScaffold.expandedSidebarWidth;
+          final sidebarWidth = _isSidebarCollapsed
+              ? AppShellScaffold.collapsedSidebarWidth
+              : AppShellScaffold.expandedSidebarWidth;
 
-          final contentPadding =
-              isDesktop
-                  ? EdgeInsets.fromLTRB(
-                    AppShellScaffold.sidebarOuterInset + sidebarWidth + 28,
-                    mediaPadding.top + 92,
-                    32,
-                    mediaPadding.bottom + 36,
-                  )
-                  : EdgeInsets.fromLTRB(
-                    16,
-                    mediaPadding.top + (kDebugMode ? 116 : 76),
-                    16,
-                    mediaPadding.bottom + 88,
-                  );
+          final contentPadding = isDesktop
+              ? EdgeInsets.fromLTRB(
+                  AppShellScaffold.sidebarOuterInset + sidebarWidth + 28,
+                  mediaPadding.top + 92,
+                  32,
+                  mediaPadding.bottom + 36,
+                )
+              : EdgeInsets.fromLTRB(
+                  16,
+                  mediaPadding.top + (kDebugMode ? 116 : 76),
+                  16,
+                  mediaPadding.bottom + 88,
+                );
 
           return AppShellInsets(
             data: AppShellLayoutData(
@@ -140,10 +139,9 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
                 // Layer 1: Floating Liquid Glass Navigation & Controls.
                 if (isDesktop) ...<Widget>[
                   AnimatedPositioned(
-                    duration:
-                        disableMotion
-                            ? Duration.zero
-                            : const Duration(milliseconds: 220),
+                    duration: disableMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
                     curve: Curves.easeOutCubic,
                     top: mediaPadding.top + AppShellScaffold.sidebarOuterInset,
                     bottom:
@@ -157,18 +155,16 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
                       isCollapsed: _isSidebarCollapsed,
                       primaryItems: primaryNavItems,
                       workspaceItems: workspaceNavItems,
-                      onToggleCollapse:
-                          () => setState(
-                            () => _isSidebarCollapsed = !_isSidebarCollapsed,
-                          ),
+                      onToggleCollapse: () => setState(
+                        () => _isSidebarCollapsed = !_isSidebarCollapsed,
+                      ),
                       onAuthAction: () => _handleAuthAction(session),
                     ),
                   ),
                   AnimatedPositioned(
-                    duration:
-                        disableMotion
-                            ? Duration.zero
-                            : const Duration(milliseconds: 220),
+                    duration: disableMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
                     curve: Curves.easeOutCubic,
                     top: mediaPadding.top + AppShellScaffold.sidebarOuterInset,
                     left:
@@ -368,10 +364,9 @@ class _DesktopFloatingSidebar extends StatelessWidget {
         vertical: 16,
       ),
       child: Column(
-        crossAxisAlignment:
-            isCollapsed
-                ? CrossAxisAlignment.center
-                : CrossAxisAlignment.stretch,
+        crossAxisAlignment: isCollapsed
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.stretch,
         children: <Widget>[
           if (isCollapsed)
             Column(
@@ -414,10 +409,9 @@ class _DesktopFloatingSidebar extends StatelessWidget {
           Expanded(
             child: SingleChildScrollView(
               child: Column(
-                crossAxisAlignment:
-                    isCollapsed
-                        ? CrossAxisAlignment.center
-                        : CrossAxisAlignment.stretch,
+                crossAxisAlignment: isCollapsed
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.stretch,
                 children: <Widget>[
                   if (!isCollapsed)
                     _SidebarSectionLabel(text: l10n.nav_section_discover),
@@ -462,12 +456,12 @@ class _DesktopFloatingSidebar extends StatelessWidget {
           const SizedBox(height: 12),
           if (isCollapsed)
             GlassIconButton(
-              icon:
-                  session.isAuthenticated
-                      ? Icons.logout_rounded
-                      : Icons.login_rounded,
-              tooltip:
-                  session.isAuthenticated ? l10n.nav_logout : l10n.nav_login,
+              icon: session.isAuthenticated
+                  ? Icons.logout_rounded
+                  : Icons.login_rounded,
+              tooltip: session.isAuthenticated
+                  ? l10n.nav_logout
+                  : l10n.nav_login,
               isActive: !session.isAuthenticated,
               size: 44,
               onPressed: onAuthAction,
@@ -516,14 +510,12 @@ class _DesktopFloatingSidebar extends StatelessWidget {
                   ),
                 ),
                 GlassIconButton(
-                  icon:
-                      session.isAuthenticated
-                          ? Icons.logout_rounded
-                          : Icons.login_rounded,
-                  tooltip:
-                      session.isAuthenticated
-                          ? l10n.nav_logout
-                          : l10n.nav_login,
+                  icon: session.isAuthenticated
+                      ? Icons.logout_rounded
+                      : Icons.login_rounded,
+                  tooltip: session.isAuthenticated
+                      ? l10n.nav_logout
+                      : l10n.nav_login,
                   size: 38,
                   onPressed: onAuthAction,
                 ),
@@ -591,18 +583,16 @@ class _SidebarNavTileState extends State<_SidebarNavTile> {
       );
     }
 
-    final background =
-        widget.isActive
-            ? colors.accentPrimary
-            : _isHovered
-            ? colors.controlFill
-            : Colors.transparent;
-    final foreground =
-        widget.isActive
-            ? colors.onAccentPrimary
-            : _isHovered
-            ? colors.textPrimary
-            : colors.textSecondary;
+    final background = widget.isActive
+        ? colors.accentPrimary
+        : _isHovered
+        ? colors.controlFill
+        : Colors.transparent;
+    final foreground = widget.isActive
+        ? colors.onAccentPrimary
+        : _isHovered
+        ? colors.textPrimary
+        : colors.textSecondary;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -611,23 +601,23 @@ class _SidebarNavTileState extends State<_SidebarNavTile> {
       child: GestureDetector(
         onTap: () => context.go(widget.item.path),
         child: AnimatedContainer(
-          duration:
-              disableMotion ? Duration.zero : const Duration(milliseconds: 160),
+          duration: disableMotion
+              ? Duration.zero
+              : const Duration(milliseconds: 160),
           curve: Curves.easeOutCubic,
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: ShapeDecoration(
             color: background,
             shape: const StadiumBorder(),
-            shadows:
-                widget.isActive
-                    ? <BoxShadow>[
-                      BoxShadow(
-                        color: colors.accentPrimary.withValues(alpha: 0.22),
-                        blurRadius: 16,
-                      ),
-                    ]
-                    : null,
+            shadows: widget.isActive
+                ? <BoxShadow>[
+                    BoxShadow(
+                      color: colors.accentPrimary.withValues(alpha: 0.22),
+                      blurRadius: 16,
+                    ),
+                  ]
+                : null,
           ),
           child: Row(
             children: <Widget>[
@@ -639,8 +629,9 @@ class _SidebarNavTileState extends State<_SidebarNavTile> {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: foreground,
-                    fontWeight:
-                        widget.isActive ? FontWeight.w600 : FontWeight.w500,
+                    fontWeight: widget.isActive
+                        ? FontWeight.w600
+                        : FontWeight.w500,
                   ),
                 ),
               ),
@@ -713,13 +704,15 @@ class _DesktopFloatingTopBar extends StatelessWidget {
                 _DebugRolePillStrip(session: session, compact: true),
                 const SizedBox(width: 8),
               ],
+              const LocaleSwitcher(),
+              const SizedBox(width: 8),
               GlassButton(
-                label:
-                    session.isAuthenticated ? l10n.nav_logout : l10n.nav_login,
-                variant:
-                    session.isAuthenticated
-                        ? GlassButtonVariant.glass
-                        : GlassButtonVariant.primary,
+                label: session.isAuthenticated
+                    ? l10n.nav_logout
+                    : l10n.nav_login,
+                variant: session.isAuthenticated
+                    ? GlassButtonVariant.glass
+                    : GlassButtonVariant.primary,
                 onPressed: onAuthAction,
               ),
             ],
@@ -756,12 +749,13 @@ class _MobileTopGlassBar extends StatelessWidget {
           ),
           const Spacer(),
           _RolePillBadge(role: session.role),
-          const SizedBox(width: 8),
+          const SizedBox(width: 6),
+          const LocaleSwitcher(compact: true),
+          const SizedBox(width: 6),
           GlassIconButton(
-            icon:
-                session.isAuthenticated
-                    ? Icons.logout_rounded
-                    : Icons.login_rounded,
+            icon: session.isAuthenticated
+                ? Icons.logout_rounded
+                : Icons.login_rounded,
             tooltip: session.isAuthenticated ? l10n.nav_logout : l10n.nav_login,
             isActive: !session.isAuthenticated,
             filled: session.isAuthenticated,
@@ -896,32 +890,29 @@ class _DebugRolePillStrip extends ConsumerWidget {
           _DebugRoleChip(
             label: l10n.role_reader,
             isSelected: session.role == AuthRole.reader,
-            onTap:
-                () => controller.signIn(
-                  userId: 'debug-reader',
-                  displayName: l10n.role_reader,
-                  role: AuthRole.reader,
-                ),
+            onTap: () => controller.signIn(
+              userId: 'debug-reader',
+              displayName: l10n.role_reader,
+              role: AuthRole.reader,
+            ),
           ),
           _DebugRoleChip(
             label: l10n.role_creator,
             isSelected: session.role == AuthRole.creator,
-            onTap:
-                () => controller.signIn(
-                  userId: 'debug-creator',
-                  displayName: l10n.role_creator,
-                  role: AuthRole.creator,
-                ),
+            onTap: () => controller.signIn(
+              userId: 'debug-creator',
+              displayName: l10n.role_creator,
+              role: AuthRole.creator,
+            ),
           ),
           _DebugRoleChip(
             label: l10n.role_admin,
             isSelected: session.role == AuthRole.admin,
-            onTap:
-                () => controller.signIn(
-                  userId: 'debug-admin',
-                  displayName: l10n.role_admin,
-                  role: AuthRole.admin,
-                ),
+            onTap: () => controller.signIn(
+              userId: 'debug-admin',
+              displayName: l10n.role_admin,
+              role: AuthRole.admin,
+            ),
           ),
         ],
       ),

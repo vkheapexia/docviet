@@ -36,17 +36,15 @@ class SpatialPlatter extends StatelessWidget {
     final shape = RoundedSuperellipseBorder(
       borderRadius: BorderRadius.circular(resolvedRadius),
       side: BorderSide(
-        color:
-            tone == SpatialPlatterTone.elevated
-                ? colors.borderSubtle
-                : colors.borderRecessed,
+        color: tone == SpatialPlatterTone.elevated
+            ? colors.borderSubtle
+            : colors.borderRecessed,
       ),
     );
 
-    final fillColor =
-        tone == SpatialPlatterTone.elevated
-            ? colors.platterElevated
-            : colors.platterRecessed;
+    final fillColor = tone == SpatialPlatterTone.elevated
+        ? colors.platterElevated
+        : colors.platterRecessed;
 
     return DecoratedBox(
       decoration: ShapeDecoration(color: fillColor, shape: shape),

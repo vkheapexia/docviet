@@ -47,17 +47,15 @@ class LiquidGlassSurface extends StatelessWidget {
         (variant == LiquidGlassVariant.ornament
             ? glass.radiusPill
             : glass.radiusWindow);
-    final blurSigma =
-        variant == LiquidGlassVariant.ornament
-            ? glass.ornamentBlurSigma
-            : glass.windowBlurSigma;
+    final blurSigma = variant == LiquidGlassVariant.ornament
+        ? glass.ornamentBlurSigma
+        : glass.windowBlurSigma;
 
-    final tintColors =
-        reduceTransparency
-            ? <Color>[glass.solidFallbackTop, glass.solidFallbackBottom]
-            : variant == LiquidGlassVariant.ornament
-            ? <Color>[glass.ornamentTintTop, glass.ornamentTintBottom]
-            : <Color>[glass.windowTintTop, glass.windowTintBottom];
+    final tintColors = reduceTransparency
+        ? <Color>[glass.solidFallbackTop, glass.solidFallbackBottom]
+        : variant == LiquidGlassVariant.ornament
+        ? <Color>[glass.ornamentTintTop, glass.ornamentTintBottom]
+        : <Color>[glass.windowTintTop, glass.windowTintBottom];
 
     final isPill = resolvedRadius >= 500;
     final radius = BorderRadius.circular(resolvedRadius);
@@ -83,16 +81,15 @@ class LiquidGlassSurface extends StatelessWidget {
       ),
     );
 
-    final clippedSurface =
-        reduceTransparency
-            ? ClipRSuperellipse(borderRadius: radius, child: innerContent)
-            : ClipRSuperellipse(
-              borderRadius: radius,
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-                child: innerContent,
-              ),
-            );
+    final clippedSurface = reduceTransparency
+        ? ClipRSuperellipse(borderRadius: radius, child: innerContent)
+        : ClipRSuperellipse(
+            borderRadius: radius,
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+              child: innerContent,
+            ),
+          );
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -135,21 +132,19 @@ final class _SpecularRimPainter extends CustomPainter {
     const strokeWidth = 1.15;
     final rect = Offset.zero & size;
     final insetRect = rect.deflate(strokeWidth / 2);
-    final effectiveRadius =
-        isPill
-            ? (size.shortestSide / 2)
-            : borderRadius.clamp(0.0, size.shortestSide / 2);
+    final effectiveRadius = isPill
+        ? (size.shortestSide / 2)
+        : borderRadius.clamp(0.0, size.shortestSide / 2);
 
-    final paint =
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = strokeWidth
-          ..shader = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: <Color>[topLeftColor, midColor, midColor, bottomRightColor],
-            stops: const <double>[0, 0.38, 0.72, 1],
-          ).createShader(rect);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: <Color>[topLeftColor, midColor, midColor, bottomRightColor],
+        stops: const <double>[0, 0.38, 0.72, 1],
+      ).createShader(rect);
 
     if (isPill) {
       canvas.drawRRect(

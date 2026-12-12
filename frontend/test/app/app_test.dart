@@ -42,6 +42,18 @@ void main() {
           equals(AppShellScaffold.expandedSidebarWidth),
         );
 
+        // Live EN <-> VI switching updates sidebar & page strings cleanly.
+        expect(find.text('Home'), findsOneWidget);
+        expect(find.text('Top Weekly'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('locale_option_vi')));
+        await tester.pumpAndSettle();
+        expect(find.text('Trang chủ'), findsOneWidget);
+        expect(find.text('Nổi bật tuần này'), findsOneWidget);
+
+        await tester.tap(find.byKey(const Key('locale_option_en')));
+        await tester.pumpAndSettle();
+        expect(find.text('Home'), findsOneWidget);
+
         // Collapse toggle shrinks sidebar cleanly to compact icon rail.
         await tester.tap(find.byIcon(Icons.chevron_left_rounded));
         await tester.pumpAndSettle();
@@ -54,10 +66,9 @@ void main() {
         );
 
         // Apple HIG & Web perf budget: max 3 floating Liquid Glass blurs.
-        final blurCount =
-            tester
-                .widgetList<BackdropFilter>(find.byType(BackdropFilter))
-                .length;
+        final blurCount = tester
+            .widgetList<BackdropFilter>(find.byType(BackdropFilter))
+            .length;
         expect(blurCount, lessThanOrEqualTo(3));
       },
     );
@@ -79,11 +90,17 @@ void main() {
         final homeRect = tester.getRect(find.byType(HomeSkeletonPage));
         expect(homeRect.width, equals(390));
 
-        final blurCount =
-            tester
-                .widgetList<BackdropFilter>(find.byType(BackdropFilter))
-                .length;
+        final blurCount = tester
+            .widgetList<BackdropFilter>(find.byType(BackdropFilter))
+            .length;
         expect(blurCount, lessThanOrEqualTo(2));
+
+        // Compact mobile language toggle switches EN <-> VI with zero overflow.
+        expect(find.text('EN'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('locale_switcher_compact')));
+        await tester.pumpAndSettle();
+        expect(find.text('VI'), findsOneWidget);
+        expect(find.text('Nổi bật tuần này'), findsOneWidget);
       },
     );
   });

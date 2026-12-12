@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_vi.dart';
 
 // ignore_for_file: type=lint
 
@@ -89,7 +90,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -211,6 +215,12 @@ abstract class AppLocalizations {
   /// **'Feature Flags'**
   String get common_feature_flags_label;
 
+  /// No description provided for @common_language_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get common_language_label;
+
   /// No description provided for @common_enabled.
   ///
   /// In en, this message translates to:
@@ -222,6 +232,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MVP Locked'**
   String get common_disabled;
+
+  /// No description provided for @locale_switcher_tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch language'**
+  String get locale_switcher_tooltip;
+
+  /// No description provided for @locale_en_short.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get locale_en_short;
+
+  /// No description provided for @locale_vi_short.
+  ///
+  /// In en, this message translates to:
+  /// **'VI'**
+  String get locale_vi_short;
+
+  /// No description provided for @locale_en_name.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get locale_en_name;
+
+  /// No description provided for @locale_vi_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese'**
+  String get locale_vi_name;
 
   /// No description provided for @home_page_title.
   ///
@@ -486,6 +526,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dev Role'**
   String get debug_role_switcher_label;
+
+  /// No description provided for @error_network_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to reach DocViet. Check your internet connection and try again.'**
+  String get error_network_unavailable;
+
+  /// No description provided for @error_request_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took too long to respond. Please try again.'**
+  String get error_request_timeout;
+
+  /// No description provided for @error_request_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get error_request_cancelled;
+
+  /// No description provided for @error_validation_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some entered details are invalid. Please review and try again.'**
+  String get error_validation_failed;
+
+  /// No description provided for @error_invalid_request.
+  ///
+  /// In en, this message translates to:
+  /// **'The request format is invalid.'**
+  String get error_invalid_request;
+
+  /// No description provided for @error_auth_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to continue.'**
+  String get error_auth_required;
+
+  /// No description provided for @error_auth_token_reused.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session was revoked for security reasons. Please sign in again.'**
+  String get error_auth_token_reused;
+
+  /// No description provided for @error_forbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get error_forbidden;
+
+  /// No description provided for @error_chapter_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter is currently locked for your account.'**
+  String get error_chapter_locked;
+
+  /// No description provided for @error_age_confirmation_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Age confirmation (18+) is required before reading this story.'**
+  String get error_age_confirmation_required;
+
+  /// No description provided for @error_resource_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested item could not be found.'**
+  String get error_resource_not_found;
+
+  /// No description provided for @error_story_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This story could not be found or is no longer available.'**
+  String get error_story_not_found;
+
+  /// No description provided for @error_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This action conflicts with the current state of the resource.'**
+  String get error_conflict;
+
+  /// No description provided for @error_chapter_number_taken.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter number is already used in the story.'**
+  String get error_chapter_number_taken;
+
+  /// No description provided for @error_chapter_already_published.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter has already been published.'**
+  String get error_chapter_already_published;
+
+  /// No description provided for @error_stale_version.
+  ///
+  /// In en, this message translates to:
+  /// **'This item was updated elsewhere. Refresh to load the latest version.'**
+  String get error_stale_version;
+
+  /// No description provided for @error_rate_limited.
+  ///
+  /// In en, this message translates to:
+  /// **'You are making requests too quickly. Please wait a moment and try again.'**
+  String get error_rate_limited;
+
+  /// No description provided for @error_rate_limited_with_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again in {seconds} seconds.'**
+  String error_rate_limited_with_retry(int seconds);
+
+  /// No description provided for @error_internal_server.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again later.'**
+  String get error_internal_server;
+
+  /// No description provided for @error_unexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again.'**
+  String get error_unexpected;
+
+  /// No description provided for @error_trace_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ID: {traceId}'**
+  String error_trace_id(String traceId);
+
+  /// No description provided for @error_field_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get error_field_required;
+
+  /// No description provided for @error_field_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This value is invalid.'**
+  String get error_field_invalid;
+
+  /// No description provided for @error_field_story_title_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a story title.'**
+  String get error_field_story_title_required;
 }
 
 class _AppLocalizationsDelegate
@@ -499,7 +683,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -510,6 +694,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'vi':
+      return AppLocalizationsVi();
   }
 
   throw FlutterError(

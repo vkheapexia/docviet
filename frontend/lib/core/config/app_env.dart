@@ -37,10 +37,9 @@ final class AppEnv {
   /// Normalized API base URI without a trailing slash.
   Uri get apiBaseUri {
     final trimmed = apiBaseUrl.trim();
-    final normalized =
-        trimmed.endsWith('/')
-            ? trimmed.substring(0, trimmed.length - 1)
-            : trimmed;
+    final normalized = trimmed.endsWith('/')
+        ? trimmed.substring(0, trimmed.length - 1)
+        : trimmed;
     return Uri.parse(normalized);
   }
 

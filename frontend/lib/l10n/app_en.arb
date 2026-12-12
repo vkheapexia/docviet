@@ -20,8 +20,14 @@
   "common_role_label": "Active Role",
   "common_api_base_url_label": "API Endpoint",
   "common_feature_flags_label": "Feature Flags",
+  "common_language_label": "Language",
   "common_enabled": "Enabled",
   "common_disabled": "MVP Locked",
+  "locale_switcher_tooltip": "Switch language",
+  "locale_en_short": "EN",
+  "locale_vi_short": "VI",
+  "locale_en_name": "English",
+  "locale_vi_name": "Vietnamese",
   "home_page_title": "Discover Stories",
   "home_page_subtitle": "Full-bleed Liquid Glass reading sanctuary — calm floating controls, edge-to-edge stories.",
   "home_hero_badge": "Featured · Chapter 1 Free",
@@ -79,5 +85,43 @@
   "role_vip_reader": "VIP Reader",
   "role_creator": "Creator",
   "role_admin": "Admin",
-  "debug_role_switcher_label": "Dev Role"
+  "debug_role_switcher_label": "Dev Role",
+  "error_network_unavailable": "Unable to reach DocViet. Check your internet connection and try again.",
+  "error_request_timeout": "The request took too long to respond. Please try again.",
+  "error_request_cancelled": "The request was cancelled.",
+  "error_validation_failed": "Some entered details are invalid. Please review and try again.",
+  "error_invalid_request": "The request format is invalid.",
+  "error_auth_required": "Please sign in to continue.",
+  "error_auth_token_reused": "Your session was revoked for security reasons. Please sign in again.",
+  "error_forbidden": "You do not have permission to perform this action.",
+  "error_chapter_locked": "This chapter is currently locked for your account.",
+  "error_age_confirmation_required": "Age confirmation (18+) is required before reading this story.",
+  "error_resource_not_found": "The requested item could not be found.",
+  "error_story_not_found": "This story could not be found or is no longer available.",
+  "error_conflict": "This action conflicts with the current state of the resource.",
+  "error_chapter_number_taken": "This chapter number is already used in the story.",
+  "error_chapter_already_published": "This chapter has already been published.",
+  "error_stale_version": "This item was updated elsewhere. Refresh to load the latest version.",
+  "error_rate_limited": "You are making requests too quickly. Please wait a moment and try again.",
+  "error_rate_limited_with_retry": "Too many requests. Please try again in {seconds} seconds.",
+  "@error_rate_limited_with_retry": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "error_internal_server": "Something went wrong on our side. Please try again later.",
+  "error_unexpected": "An unexpected error occurred. Please try again.",
+  "error_trace_id": "Reference ID: {traceId}",
+  "@error_trace_id": {
+    "placeholders": {
+      "traceId": {
+        "type": "String"
+      }
+    }
+  },
+  "error_field_required": "This field is required.",
+  "error_field_invalid": "This value is invalid.",
+  "error_field_story_title_required": "Please enter a story title."
 }
