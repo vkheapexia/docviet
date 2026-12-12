@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Sharp 0px text input inheriting DocViet's neon focus border tokens.
-class SharpTextField extends StatelessWidget {
-  const SharpTextField({
+/// Recessed Liquid Glass text input inheriting concentric control radii.
+class GlassTextField extends StatelessWidget {
+  const GlassTextField({
     super.key,
     this.controller,
     this.labelText,

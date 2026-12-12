@@ -1,22 +1,20 @@
 import 'package:docviet_frontend/app/theme/docviet_colors.dart';
-import 'package:docviet_frontend/core/widgets/glass_panel.dart';
+import 'package:docviet_frontend/core/widgets/liquid_glass_surface.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Liquid Glass modal dialog with strict 0px corners and neon border.
-class SharpDialog extends StatelessWidget {
-  const SharpDialog({
+/// Spatial Liquid Glass modal dialog with concentric superellipse corners.
+class GlassDialog extends StatelessWidget {
+  const GlassDialog({
     required this.title,
     required this.content,
     super.key,
     this.actions = const <Widget>[],
-    this.neonColor,
-    this.maxWidth = 480,
+    this.maxWidth = 460,
   });
 
   final String title;
   final Widget content;
   final List<Widget> actions;
-  final Color? neonColor;
   final double maxWidth;
 
   @override
@@ -27,12 +25,9 @@ class SharpDialog extends StatelessWidget {
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: const EdgeInsets.all(24),
-      shape: const RoundedRectangleBorder(),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
-        child: GlassPanel(
-          isActive: true,
-          neonColor: neonColor ?? colors.neonPrimary,
+        child: LiquidGlassSurface(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -47,11 +42,11 @@ class SharpDialog extends StatelessWidget {
               const SizedBox(height: 12),
               content,
               if (actions.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
                 Wrap(
                   alignment: WrapAlignment.end,
-                  spacing: 12,
-                  runSpacing: 12,
+                  spacing: 10,
+                  runSpacing: 10,
                   children: actions,
                 ),
               ],

@@ -43,8 +43,9 @@ lib/features/<feature_name>/
 3. **Presentation (`presentation/`):**
    - State management dùng `riverpod_generator` (`@riverpod`), đặt tên kết thúc bằng `Provider` hoặc `Controller`.
    - Khai báo route mới trong `lib/app/` (`go_router`), cấu hình redirect/guard theo role (`Guest`, `Reader`, `Creator`, `Admin`) và feature flag (`core/config/`).
-   - UI phải tuân thủ design system ở skill `docviet-ui-design` (Dark mode mặc định, Liquid Glass / Spatial UI, viền Neon, **tuyệt đối `BorderRadius.zero`**), dùng widget chung tại `core/widgets/`.
-   - UI phải responsive cho **Mobile Web / PWA** trước, tránh phụ thuộc thao tác chỉ có trên desktop.
+   - Import Material widgets qua `package:material_ui/material_ui.dart` (tương thích Flutter 3.50+, không dùng `package:flutter/material.dart` đã deprecated).
+   - UI phải tuân thủ design system ở skill `docviet-ui-design` (Full-Bleed Edge-to-Edge canvas, Dark Smoked Liquid Glass chỉ cho lớp điều hướng/điều khiển nổi, Pure White Monochrome cho active/CTA, đường cong đồng tâm Superellipse/Capsule, cấm Glass on Glass), dùng widget chung tại `core/widgets/` và tôn trọng `AppShellInsets.of(context)` để tránh bị che bởi Floating Sidebar / Top Bar / Bottom Dock.
+   - UI phải responsive ở cả **Desktop Web rộng (`1920×1080`)**, **Laptop (`1280×800`)** và **Mobile Web / PWA (`390×844`)**; tránh phụ thuộc thao tác chỉ có trên desktop.
    - Không đưa chuỗi chưa sanitize vào `HtmlElementView` / `dart:html`.
 
 ## 3. Đa ngôn ngữ (i18n — Bắt buộc)
@@ -63,10 +64,10 @@ Tạo file test phản chiếu đúng đường dẫn trong `lib/`:
 
 Chạy từ thư mục `frontend/` theo đúng thứ tự:
 1. Sinh code nếu có thay đổi `@freezed` / `@riverpod` / `.arb`:
-   `dart run build_runner build --delete-conflicting-outputs`
+   `dart run build_runner build`
    `flutter gen-l10n`
 2. Kiểm tra format & static analysis (`very_good_analysis`):
-   `dart format --set-exit-if-changed .`
+   `dart format --output=none --set-exit-if-changed .`
    `flutter analyze`
 3. Chạy test:
    `flutter test`

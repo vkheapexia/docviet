@@ -9,18 +9,45 @@
   "nav_login": "Sign In",
   "nav_logout": "Sign Out",
   "nav_coming_soon": "Coming Soon",
+  "nav_locked_preview": "Locked Preview",
+  "nav_section_discover": "Discover",
+  "nav_section_workspace": "Workspace",
+  "nav_section_preview": "MVP Flags",
+  "nav_collapse_sidebar": "Collapse sidebar",
+  "nav_expand_sidebar": "Expand sidebar",
+  "top_bar_search_placeholder": "Search stories, genres, chapters...",
   "common_back_home": "Back to Home",
   "common_role_label": "Active Role",
-  "common_api_base_url_label": "API Base URL",
+  "common_api_base_url_label": "API Endpoint",
   "common_feature_flags_label": "Feature Flags",
   "common_enabled": "Enabled",
-  "common_disabled": "Disabled",
+  "common_disabled": "MVP Locked",
   "home_page_title": "Discover Stories",
-  "home_page_subtitle": "DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.",
-  "home_routes_section_title": "Route & Guard Matrix",
-  "home_open_stories_cta": "Browse Stories",
+  "home_page_subtitle": "Full-bleed Liquid Glass reading sanctuary — calm floating controls, edge-to-edge stories.",
+  "home_hero_badge": "Featured · Chapter 1 Free",
+  "home_hero_title": "Silent Lanterns",
+  "home_hero_synopsis": "An illustrated nocturnal anthology with interactive speech bubbles and ambient score. Built to let artwork breathe edge-to-edge beneath floating Liquid Glass controls.",
+  "home_shelf_weekly_title": "Top Weekly",
+  "home_shelf_weekly_subtitle": "Adaptive multi-column shelf — expands fluidly across desktop and ultrawide screens.",
+  "home_shelf_status_title": "Foundation Diagnostics",
+  "home_story_chapter_meta": "Ch. {count} · Free Preview",
+  "@home_story_chapter_meta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "home_story_sample_1": "Silent Lanterns",
+  "home_story_sample_2": "Paper Cranes at Dusk",
+  "home_story_sample_3": "Monsoon Courtyard",
+  "home_story_sample_4": "Glass Harbor",
+  "home_story_sample_5": "Echoes of Hue",
+  "home_story_sample_6": "Night Train North",
+  "home_see_all_stories": "See all stories",
+  "home_open_stories_cta": "Start Reading",
   "home_open_studio_cta": "Open Studio",
-  "home_open_coming_soon_cta": "Preview Locked Feature",
+  "home_open_coming_soon_cta": "Locked Feature",
   "stories_page_title": "All Stories",
   "stories_page_subtitle": "Public catalog route accessible to Guests and signed-in readers.",
   "auth_login_title": "Sign In to DocViet",
@@ -52,6 +79,5 @@
   "role_vip_reader": "VIP Reader",
   "role_creator": "Creator",
   "role_admin": "Admin",
-  "debug_role_switcher_label": "DEV SESSION"
+  "debug_role_switcher_label": "Dev Role"
 }
-

@@ -36,13 +36,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nav_coming_soon => 'Coming Soon';
 
   @override
+  String get nav_locked_preview => 'Locked Preview';
+
+  @override
+  String get nav_section_discover => 'Discover';
+
+  @override
+  String get nav_section_workspace => 'Workspace';
+
+  @override
+  String get nav_section_preview => 'MVP Flags';
+
+  @override
+  String get nav_collapse_sidebar => 'Collapse sidebar';
+
+  @override
+  String get nav_expand_sidebar => 'Expand sidebar';
+
+  @override
+  String get top_bar_search_placeholder =>
+      'Search stories, genres, chapters...';
+
+  @override
   String get common_back_home => 'Back to Home';
 
   @override
   String get common_role_label => 'Active Role';
 
   @override
-  String get common_api_base_url_label => 'API Base URL';
+  String get common_api_base_url_label => 'API Endpoint';
 
   @override
   String get common_feature_flags_label => 'Feature Flags';
@@ -51,26 +73,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_enabled => 'Enabled';
 
   @override
-  String get common_disabled => 'Disabled';
+  String get common_disabled => 'MVP Locked';
 
   @override
   String get home_page_title => 'Discover Stories';
 
   @override
   String get home_page_subtitle =>
-      'DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.';
+      'Full-bleed Liquid Glass reading sanctuary — calm floating controls, edge-to-edge stories.';
 
   @override
-  String get home_routes_section_title => 'Route & Guard Matrix';
+  String get home_hero_badge => 'Featured · Chapter 1 Free';
 
   @override
-  String get home_open_stories_cta => 'Browse Stories';
+  String get home_hero_title => 'Silent Lanterns';
+
+  @override
+  String get home_hero_synopsis =>
+      'An illustrated nocturnal anthology with interactive speech bubbles and ambient score. Built to let artwork breathe edge-to-edge beneath floating Liquid Glass controls.';
+
+  @override
+  String get home_shelf_weekly_title => 'Top Weekly';
+
+  @override
+  String get home_shelf_weekly_subtitle =>
+      'Adaptive multi-column shelf — expands fluidly across desktop and ultrawide screens.';
+
+  @override
+  String get home_shelf_status_title => 'Foundation Diagnostics';
+
+  @override
+  String home_story_chapter_meta(int count) {
+    return 'Ch. $count · Free Preview';
+  }
+
+  @override
+  String get home_story_sample_1 => 'Silent Lanterns';
+
+  @override
+  String get home_story_sample_2 => 'Paper Cranes at Dusk';
+
+  @override
+  String get home_story_sample_3 => 'Monsoon Courtyard';
+
+  @override
+  String get home_story_sample_4 => 'Glass Harbor';
+
+  @override
+  String get home_story_sample_5 => 'Echoes of Hue';
+
+  @override
+  String get home_story_sample_6 => 'Night Train North';
+
+  @override
+  String get home_see_all_stories => 'See all stories';
+
+  @override
+  String get home_open_stories_cta => 'Start Reading';
 
   @override
   String get home_open_studio_cta => 'Open Studio';
 
   @override
-  String get home_open_coming_soon_cta => 'Preview Locked Feature';
+  String get home_open_coming_soon_cta => 'Locked Feature';
 
   @override
   String get stories_page_title => 'All Stories';
@@ -154,5 +219,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get role_admin => 'Admin';
 
   @override
-  String get debug_role_switcher_label => 'DEV SESSION';
+  String get debug_role_switcher_label => 'Dev Role';
 }

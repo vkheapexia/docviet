@@ -145,6 +145,48 @@ abstract class AppLocalizations {
   /// **'Coming Soon'**
   String get nav_coming_soon;
 
+  /// No description provided for @nav_locked_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked Preview'**
+  String get nav_locked_preview;
+
+  /// No description provided for @nav_section_discover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get nav_section_discover;
+
+  /// No description provided for @nav_section_workspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get nav_section_workspace;
+
+  /// No description provided for @nav_section_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'MVP Flags'**
+  String get nav_section_preview;
+
+  /// No description provided for @nav_collapse_sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get nav_collapse_sidebar;
+
+  /// No description provided for @nav_expand_sidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get nav_expand_sidebar;
+
+  /// No description provided for @top_bar_search_placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stories, genres, chapters...'**
+  String get top_bar_search_placeholder;
+
   /// No description provided for @common_back_home.
   ///
   /// In en, this message translates to:
@@ -160,7 +202,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_api_base_url_label.
   ///
   /// In en, this message translates to:
-  /// **'API Base URL'**
+  /// **'API Endpoint'**
   String get common_api_base_url_label;
 
   /// No description provided for @common_feature_flags_label.
@@ -178,7 +220,7 @@ abstract class AppLocalizations {
   /// No description provided for @common_disabled.
   ///
   /// In en, this message translates to:
-  /// **'Disabled'**
+  /// **'MVP Locked'**
   String get common_disabled;
 
   /// No description provided for @home_page_title.
@@ -190,19 +232,97 @@ abstract class AppLocalizations {
   /// No description provided for @home_page_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'DocViet Web/PWA skeleton running Dark Liquid Glass theme, Riverpod, and go_router.'**
+  /// **'Full-bleed Liquid Glass reading sanctuary — calm floating controls, edge-to-edge stories.'**
   String get home_page_subtitle;
 
-  /// No description provided for @home_routes_section_title.
+  /// No description provided for @home_hero_badge.
   ///
   /// In en, this message translates to:
-  /// **'Route & Guard Matrix'**
-  String get home_routes_section_title;
+  /// **'Featured · Chapter 1 Free'**
+  String get home_hero_badge;
+
+  /// No description provided for @home_hero_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent Lanterns'**
+  String get home_hero_title;
+
+  /// No description provided for @home_hero_synopsis.
+  ///
+  /// In en, this message translates to:
+  /// **'An illustrated nocturnal anthology with interactive speech bubbles and ambient score. Built to let artwork breathe edge-to-edge beneath floating Liquid Glass controls.'**
+  String get home_hero_synopsis;
+
+  /// No description provided for @home_shelf_weekly_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Weekly'**
+  String get home_shelf_weekly_title;
+
+  /// No description provided for @home_shelf_weekly_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adaptive multi-column shelf — expands fluidly across desktop and ultrawide screens.'**
+  String get home_shelf_weekly_subtitle;
+
+  /// No description provided for @home_shelf_status_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Foundation Diagnostics'**
+  String get home_shelf_status_title;
+
+  /// No description provided for @home_story_chapter_meta.
+  ///
+  /// In en, this message translates to:
+  /// **'Ch. {count} · Free Preview'**
+  String home_story_chapter_meta(int count);
+
+  /// No description provided for @home_story_sample_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent Lanterns'**
+  String get home_story_sample_1;
+
+  /// No description provided for @home_story_sample_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper Cranes at Dusk'**
+  String get home_story_sample_2;
+
+  /// No description provided for @home_story_sample_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsoon Courtyard'**
+  String get home_story_sample_3;
+
+  /// No description provided for @home_story_sample_4.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass Harbor'**
+  String get home_story_sample_4;
+
+  /// No description provided for @home_story_sample_5.
+  ///
+  /// In en, this message translates to:
+  /// **'Echoes of Hue'**
+  String get home_story_sample_5;
+
+  /// No description provided for @home_story_sample_6.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Train North'**
+  String get home_story_sample_6;
+
+  /// No description provided for @home_see_all_stories.
+  ///
+  /// In en, this message translates to:
+  /// **'See all stories'**
+  String get home_see_all_stories;
 
   /// No description provided for @home_open_stories_cta.
   ///
   /// In en, this message translates to:
-  /// **'Browse Stories'**
+  /// **'Start Reading'**
   String get home_open_stories_cta;
 
   /// No description provided for @home_open_studio_cta.
@@ -214,7 +334,7 @@ abstract class AppLocalizations {
   /// No description provided for @home_open_coming_soon_cta.
   ///
   /// In en, this message translates to:
-  /// **'Preview Locked Feature'**
+  /// **'Locked Feature'**
   String get home_open_coming_soon_cta;
 
   /// No description provided for @stories_page_title.
@@ -364,7 +484,7 @@ abstract class AppLocalizations {
   /// No description provided for @debug_role_switcher_label.
   ///
   /// In en, this message translates to:
-  /// **'DEV SESSION'**
+  /// **'Dev Role'**
   String get debug_role_switcher_label;
 }
 

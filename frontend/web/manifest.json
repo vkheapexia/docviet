@@ -3,8 +3,8 @@
   "short_name": "DocViet",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#06070B",
-  "theme_color": "#06070B",
+  "background_color": "#0B0A09",
+  "theme_color": "#0B0A09",
   "description": "DocViet - Personal interactive reading platform.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false
