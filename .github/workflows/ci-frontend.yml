@@ -1,0 +1,154 @@
+name: CI-FE
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci-fe:
+    name: CI-FE
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Detect frontend changes
+        if: github.event_name == 'pull_request'
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/ci-frontend.yml'
+
+      - name: Skip frontend checks when no frontend files changed
+        if: github.event_name == 'pull_request' && steps.changes.outputs.frontend != 'true'
+        run: |
+          echo "### CI-FE" >> "$GITHUB_STEP_SUMMARY"
+          echo "No frontend files changed in this PR — skipped Flutter build/test steps." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup Flutter SDK (stable)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: flutter pub get
+
+      - name: Verify generated code (build_runner & gen-l10n)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+          if [ -n "$(git status --porcelain -- lib)" ]; then
+            echo "::error::Generated Dart or l10n files are out of sync. Run 'dart run build_runner build --delete-conflicting-outputs' and 'flutter gen-l10n' locally, then commit the updated files."
+            git status --short -- lib
+            git diff --stat -- lib
+            exit 1
+          fi
+
+      - name: Verify Dart formatting
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run Flutter analyzer (very_good_analysis)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Run Flutter tests (with Coverage)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: flutter test --coverage --reporter expanded
+
+      - name: Summarize Frontend Code Coverage
+        if: always() && (github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true')
+        working-directory: frontend
+        run: |
+          python3 - <<'EOF'
+          import os
+
+          lcov_path = "coverage/lcov.info"
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          lines = ["### Frontend Code Coverage (LCOV)", ""]
+
+          if not os.path.exists(lcov_path):
+              lines.append("_No coverage report was generated._")
+          else:
+              total_all = covered_all = 0
+              total_app = covered_app = 0
+              current_file = ""
+
+              def is_generated(path: str) -> bool:
+                  norm = path.replace("\\", "/")
+                  return (
+                      norm.endswith(".g.dart")
+                      or norm.endswith(".freezed.dart")
+                      or "/l10n/generated/" in norm
+                  )
+
+              with open(lcov_path, "r", encoding="utf-8") as f:
+                  for raw in f:
+                      entry = raw.strip()
+                      if entry.startswith("SF:"):
+                          current_file = entry[3:]
+                      elif entry.startswith("DA:"):
+                          _, hits_str = entry[3:].split(",", 1)
+                          hits = int(hits_str)
+                          total_all += 1
+                          if hits > 0:
+                              covered_all += 1
+                          if not is_generated(current_file):
+                              total_app += 1
+                              if hits > 0:
+                                  covered_app += 1
+
+              pct_app = (covered_app / total_app * 100.0) if total_app > 0 else 0.0
+              pct_all = (covered_all / total_all * 100.0) if total_all > 0 else 0.0
+              lines.append("| Scope | Covered Lines | Total Lines | Line Coverage |")
+              lines.append("| :--- | ---: | ---: | ---: |")
+              lines.append(f"| Application code (excluding generated) | {covered_app} | {total_app} | {pct_app:.1f}% |")
+              lines.append(f"| All files (including generated) | {covered_all} | {total_all} | {pct_all:.1f}% |")
+
+          report = "\n".join(lines) + "\n"
+          print(report)
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write(report)
+          EOF
+
+      - name: Build Flutter Web (release verification)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
+        working-directory: frontend
+        run: flutter build web --release --dart-define-from-file=env/local.example.json
+
+      - name: Upload frontend coverage artifact
+        if: always() && (github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true')
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/lcov.info
+          retention-days: 14
+          if-no-files-found: warn
+

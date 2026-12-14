@@ -1,0 +1,145 @@
+name: CI-BE
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ci-be:
+    name: CI-BE
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Detect backend changes
+        if: github.event_name == 'pull_request'
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - 'global.json'
+              - '.editorconfig'
+              - '.github/workflows/ci-backend.yml'
+
+      - name: Skip backend checks when no backend files changed
+        if: github.event_name == 'pull_request' && steps.changes.outputs.backend != 'true'
+        run: |
+          echo "### CI-BE" >> "$GITHUB_STEP_SUMMARY"
+          echo "No backend files changed in this PR — skipped heavy build/test steps." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup .NET 10 SDK
+        if: github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true'
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: backend/Directory.Packages.props
+
+      - name: Restore dependencies
+        if: github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true'
+        run: dotnet restore backend/DocViet.sln
+
+      - name: Build solution (Warnings as Errors)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true'
+        run: dotnet build backend/DocViet.sln --no-restore --configuration Release
+
+      - name: Verify code formatting
+        if: github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true'
+        run: dotnet format backend/DocViet.sln --verify-no-changes --no-restore
+
+      - name: Run Unit, Architecture & Integration Tests (with Coverage)
+        if: github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true'
+        run: |
+          dotnet test backend/DocViet.sln \
+            --no-build \
+            --configuration Release \
+            --logger "trx" \
+            --results-directory TestResults \
+            --collect:"XPlat Code Coverage"
+
+      - name: Summarize Backend Code Coverage
+        if: always() && (github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true')
+        run: |
+          python3 - <<'EOF'
+          import glob
+          import os
+          import xml.etree.ElementTree as ET
+          from collections import defaultdict
+
+          files = sorted(glob.glob("TestResults/**/coverage.cobertura.xml", recursive=True))
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          lines = ["### Backend Code Coverage (Cobertura)", ""]
+
+          if not files:
+              lines.append("_No coverage reports were generated._")
+          else:
+              # Deduplicate covered lines across multiple test projects
+              pkg_lines = defaultdict(dict)
+              for path in files:
+                  tree = ET.parse(path)
+                  root = tree.getroot()
+                  for pkg in root.findall(".//packages/package"):
+                      pkg_name = pkg.attrib.get("name", "unknown")
+                      if pkg_name.endswith(".Tests") or pkg_name.endswith(".ArchitectureTests") or pkg_name.endswith(".IntegrationTests"):
+                          continue
+                      for cls in pkg.findall(".//classes/class"):
+                          filename = cls.attrib.get("filename", "")
+                          for line in cls.findall("./lines/line"):
+                              key = (filename, line.attrib.get("number", ""))
+                              hits = int(line.attrib.get("hits", "0"))
+                              pkg_lines[pkg_name][key] = max(pkg_lines[pkg_name].get(key, 0), hits)
+
+              lines.append("| Assembly | Covered Lines | Total Lines | Line Coverage |")
+              lines.append("| :--- | ---: | ---: | ---: |")
+
+              grand_covered = 0
+              grand_total = 0
+              for pkg_name in sorted(pkg_lines.keys()):
+                  entries = pkg_lines[pkg_name]
+                  total = len(entries)
+                  covered = sum(1 for h in entries.values() if h > 0)
+                  grand_covered += covered
+                  grand_total += total
+                  pct = (covered / total * 100.0) if total > 0 else 0.0
+                  lines.append(f"| `{pkg_name}` | {covered} | {total} | {pct:.1f}% |")
+
+              grand_pct = (grand_covered / grand_total * 100.0) if grand_total > 0 else 0.0
+              lines.append(f"| **Total** | **{grand_covered}** | **{grand_total}** | **{grand_pct:.1f}%** |")
+
+          report = "\n".join(lines) + "\n"
+          print(report)
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write(report)
+          EOF
+
+      - name: Upload test and coverage artifacts
+        if: always() && (github.event_name != 'pull_request' || steps.changes.outputs.backend == 'true')
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-test-results
+          path: TestResults/
+          retention-days: 14
+          if-no-files-found: warn
+

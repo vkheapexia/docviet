@@ -1,0 +1,261 @@
+name: CI-Security
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    # Weekly security scan: Mondays at 02:00 UTC (09:00 Asia/Ho_Chi_Minh)
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gitleaks:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install and verify Gitleaks binary
+        run: |
+          mkdir -p /tmp/gitleaks
+          cd /tmp/gitleaks
+          BASE_URL="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          CHECKSUMS="gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          curl -fsSL "${BASE_URL}/${ARCHIVE}" -o "${ARCHIVE}"
+          curl -fsSL "${BASE_URL}/${CHECKSUMS}" -o "${CHECKSUMS}"
+          sha256sum --ignore-missing -c "${CHECKSUMS}"
+          tar -xzf "${ARCHIVE}" gitleaks
+          chmod +x gitleaks
+
+      - name: Scan repository history for secrets
+        run: /tmp/gitleaks/gitleaks git --config .gitleaks.toml --redact --verbose
+
+  dependency-audit:
+    name: Dependency Vulnerability Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: backend/Directory.Packages.props
+
+      - name: Restore backend packages
+        run: dotnet restore backend/DocViet.sln
+
+      - name: Audit NuGet packages for known vulnerabilities
+        run: |
+          dotnet list backend/DocViet.sln package --vulnerable --include-transitive
+          dotnet list backend/DocViet.sln package --vulnerable --include-transitive --format json > nuget-audit.json
+          python3 - <<'EOF'
+          import json
+          import os
+          import sys
+
+          with open("nuget-audit.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          findings = []
+          for project in data.get("projects", []):
+              proj_name = os.path.basename(project.get("path", "unknown"))
+              for fw in project.get("frameworks", []):
+                  for section in ("topLevelPackages", "transitivePackages"):
+                      for pkg in fw.get(section, []):
+                          for vuln in pkg.get("vulnerabilities", []):
+                              findings.append((
+                                  proj_name,
+                                  pkg.get("id", ""),
+                                  pkg.get("resolvedVersion", ""),
+                                  vuln.get("severity", ""),
+                                  vuln.get("advisoryurl", ""),
+                              ))
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          lines = ["### NuGet Vulnerability Audit", ""]
+          if not findings:
+              lines.append("No vulnerable NuGet packages detected (direct or transitive).")
+          else:
+              lines.append("| Project | Package | Version | Severity | Advisory |")
+              lines.append("| :--- | :--- | :--- | :--- | :--- |")
+              for proj, pkg_id, ver, sev, url in findings:
+                  lines.append(f"| `{proj}` | `{pkg_id}` | `{ver}` | **{sev}** | {url} |")
+
+          report = "\n".join(lines) + "\n"
+          print(report)
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write(report)
+
+          if findings:
+              print("::error::Vulnerable NuGet packages were found. Update or mitigate them before merging.")
+              sys.exit(1)
+          EOF
+
+      - name: Setup Flutter SDK (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Check Flutter dependencies & outdated report
+        working-directory: frontend
+        run: |
+          flutter pub get
+          echo "### Flutter Outdated Packages (Informational)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          flutter pub outdated --no-color >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  trivy:
+    name: Trivy FS & IaC Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Trivy scan (SARIF output)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+
+      - name: Upload Trivy SARIF results to GitHub Security
+        if: success() && hashFiles('trivy-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-fs-iac
+
+      - name: Enforce Trivy severity gate (CRITICAL & HIGH)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+  codeql:
+    name: CodeQL (C#)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: backend/Directory.Packages.props
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: csharp
+          build-mode: manual
+          queries: security-extended,security-and-quality
+
+      - name: Build backend for CodeQL analysis
+        run: |
+          dotnet restore backend/DocViet.sln
+          dotnet build backend/DocViet.sln --no-restore --configuration Release
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:csharp"
+
+  ci-security:
+    name: CI-Security
+    runs-on: ubuntu-latest
+    needs:
+      - gitleaks
+      - dependency-audit
+      - trivy
+      - codeql
+    if: always()
+
+    steps:
+      - name: Verify all security checks passed
+        env:
+          GITLEAKS_RESULT: ${{ needs.gitleaks.result }}
+          DEPENDENCY_AUDIT_RESULT: ${{ needs.dependency-audit.result }}
+          TRIVY_RESULT: ${{ needs.trivy.result }}
+          CODEQL_RESULT: ${{ needs.codeql.result }}
+        run: |
+          {
+            echo "### CI-Security Summary"
+            echo ""
+            echo "| Check | Result |"
+            echo "| :--- | :--- |"
+            echo "| Secret Scan (Gitleaks) | \`${GITLEAKS_RESULT}\` |"
+            echo "| Dependency Vulnerability Audit | \`${DEPENDENCY_AUDIT_RESULT}\` |"
+            echo "| Trivy FS & IaC Scan | \`${TRIVY_RESULT}\` |"
+            echo "| CodeQL (C#) | \`${CODEQL_RESULT}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${GITLEAKS_RESULT}" != "success" ] || \
+             [ "${DEPENDENCY_AUDIT_RESULT}" != "success" ] || \
+             [ "${TRIVY_RESULT}" != "success" ] || \
+             [ "${CODEQL_RESULT}" != "success" ]; then
+            echo "::error::One or more CI-Security jobs failed or were cancelled."
+            exit 1
+          fi
