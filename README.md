@@ -94,6 +94,19 @@ Các endpoint Backend local (Development):
 
 ---
 
+## CI/CD & Bảo mật tự động (GitHub Actions)
+
+Mọi Pull Request vào `main` phải vượt qua 3 required checks:
+
+| Workflow | File | Phạm vi kiểm tra |
+| :--- | :--- | :--- |
+| **CI-BE** | [.github/workflows/ci-backend.yml](./.github/workflows/ci-backend.yml) | Restore, Build (`TreatWarningsAsErrors`), `dotnet format`, Unit + `NetArchTest` + `Testcontainers` PostgreSQL tests & Cobertura coverage |
+| **CI-FE** | [.github/workflows/ci-frontend.yml](./.github/workflows/ci-frontend.yml) | `flutter pub get`, kiểm tra đồng bộ `build_runner` + `gen-l10n`, `dart format`, `flutter analyze`, `flutter test` + LCOV coverage & `flutter build web` |
+| **CI-Security** | [.github/workflows/security.yml](./.github/workflows/security.yml) | Chạy trên mỗi PR, push `main` và định kỳ hằng tuần (Thứ Hai 09:00 GMT+7): `gitleaks`, NuGet `--vulnerable`, `Trivy` (fs + IaC), `CodeQL` (C#) |
+| **Dependabot** | [.github/dependabot.yml](./.github/dependabot.yml) | Kiểm tra cập nhật định kỳ hằng tuần (`nuget`, `pub`, `docker-compose`, `github-actions`) kèm cooldown 14 ngày (bản vá bảo mật vẫn mở ngay lập tức) |
+
+---
+
 ## Quy ước Git & Bảo mật
 
 - Branch: `feat/DV-XX-short-name`, `fix/...`, `chore/...`, `docs/...`
