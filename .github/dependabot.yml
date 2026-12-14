@@ -20,6 +20,24 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # Project is pinned to .NET 10 LTS (see global.json & AGENTS.md).
+      # Block major bumps to .NET 11+ (STS) while still receiving 10.x minor/patch and security updates.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "Npgsql.EntityFrameworkCore.PostgreSQL"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "Npgsql.OpenTelemetry"
+        update-types:
+          - "version-update:semver-major"
 
   # Frontend (Flutter / Dart — frontend/pubspec.yaml)
   - package-ecosystem: "pub"
