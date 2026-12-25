@@ -64,18 +64,27 @@ Các dịch vụ mặc định (chỉ lắng nghe trên `127.0.0.1`):
 - **Seq (Structured Logs / OTLP):** `http://127.0.0.1:5341`
 - **Mailpit (SMTP / Web UI):** `127.0.0.1:1025` / `http://127.0.0.1:8025`
 
-### 3. Chạy Backend & Frontend *(từ `DV-005` / `DV-008`)*
+### 3. Cấu hình Google OAuth local, chạy Migration, Backend & Frontend *(từ `DV-005` / `DV-008` / `DV-012`)*
 ```powershell
-# Backend (.NET 10)
+# Nạp Google OAuth local credentials qua User Secrets (lưu ngoài repo, không commit)
+# Authorized redirect URI trên Google Cloud Console: http://localhost:5000/api/v1/auth/google/callback
+dotnet user-secrets set "Auth:Google:ClientId" "<YOUR_GOOGLE_CLIENT_ID>" --project backend/src/DocViet.Api
+dotnet user-secrets set "Auth:Google:ClientSecret" "<YOUR_GOOGLE_CLIENT_SECRET>" --project backend/src/DocViet.Api
+
+# Chạy EF Core migrations (dùng docviet_migrator)
+just be-migrate
+
+# Backend (.NET 10, lắng nghe tại http://localhost:5000)
 dotnet run --project backend/src/DocViet.Api
 
-# Frontend (Flutter Web)
-flutter run -d edge --dart-define-from-file=frontend/env/local.json
+# Frontend (Flutter Web cố định http://localhost:3000 để khớp SameSite=Strict cookie)
+just fe-web
 ```
 
 Các endpoint Backend local (Development):
-- **Health (Liveness / Readiness):** `http://127.0.0.1:5000/health/live` · `http://127.0.0.1:5000/health/ready`
-- **OpenAPI / Scalar UI (chỉ Dev/Staging):** `http://127.0.0.1:5000/openapi/v1.json` · `http://127.0.0.1:5000/scalar/v1`
+- **Health (Liveness / Readiness):** `http://localhost:5000/health/live` · `http://localhost:5000/health/ready`
+- **OpenAPI / Scalar UI (chỉ Dev/Staging):** `http://localhost:5000/openapi/v1.json` · `http://localhost:5000/scalar/v1`
+- **Auth (Google OAuth + JWT + Refresh Rotation):** `http://localhost:5000/api/v1/auth/google/start` · `/api/v1/auth/refresh` · `/api/v1/auth/logout` · `/api/v1/auth/me`
 
 ---
 
@@ -87,6 +96,8 @@ Các endpoint Backend local (Development):
 | `just up` / `just down` | Khởi động / dừng cụm Docker local |
 | `just ps` / `just logs` | Xem trạng thái / log container |
 | `just seed` | Chạy script seed skeleton vào PostgreSQL local |
+| `just be-migrate` | Áp dụng EF Core migrations vào PostgreSQL bằng `docviet_migrator` |
+| `just fe-web` | Chạy Flutter Web tại `http://localhost:3000` (khớp cookie `SameSite=Strict`) |
 | `just db-reset` | Xóa volume và khởi tạo lại PostgreSQL + MinIO sạch từ đầu |
 | `just scan-secrets` | Quét toàn bộ repo bằng `gitleaks` |
 | `just lint` | Kiểm tra format & analyzer cho BE/FE |

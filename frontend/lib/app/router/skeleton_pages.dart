@@ -1,4 +1,3 @@
-import 'package:docviet_frontend/app/router/route_guards.dart';
 import 'package:docviet_frontend/app/router/route_paths.dart';
 import 'package:docviet_frontend/app/theme/docviet_colors.dart';
 import 'package:docviet_frontend/app/theme/docviet_glass.dart';
@@ -8,10 +7,8 @@ import 'package:docviet_frontend/core/config/app_config_providers.dart';
 import 'package:docviet_frontend/core/config/locale_controller.dart';
 import 'package:docviet_frontend/core/widgets/app_shell_scaffold.dart';
 import 'package:docviet_frontend/core/widgets/glass_button.dart';
-import 'package:docviet_frontend/core/widgets/liquid_glass_surface.dart';
 import 'package:docviet_frontend/core/widgets/spatial_platter.dart';
 import 'package:docviet_frontend/l10n/generated/app_localizations.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -642,137 +639,6 @@ class NotFoundSkeletonPage extends StatelessWidget {
       title: l10n.not_found_page_title,
       subtitle: l10n.not_found_page_subtitle,
       showHomeButton: true,
-    );
-  }
-}
-
-class LoginSkeletonPage extends ConsumerWidget {
-  const LoginSkeletonPage({super.key, this.fromPath});
-
-  final String? fromPath;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final colors = context.dvColors;
-    final glass = context.dvGlass;
-    final safeFrom = RouteGuards.sanitizeInternalRedirect(fromPath);
-    final sessionController = ref.read(sessionControllerProvider.notifier);
-
-    return Scaffold(
-      backgroundColor: colors.bgCanvas,
-      body: Stack(
-        children: <Widget>[
-          const Positioned.fill(
-            child: RepaintBoundary(
-              child: IgnorePointer(child: AmbientSpatialBackdrop()),
-            ),
-          ),
-          SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 440),
-                  child: LiquidGlassSurface(
-                    borderRadius: glass.radiusWindow,
-                    padding: const EdgeInsets.all(28),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            width: 44,
-                            height: 44,
-                            decoration: ShapeDecoration(
-                              color: colors.accentPrimary,
-                              shape: const CircleBorder(),
-                            ),
-                            alignment: Alignment.center,
-                            child: Icon(
-                              Icons.auto_stories_rounded,
-                              size: 22,
-                              color: colors.onAccentPrimary,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        Text(
-                          l10n.auth_login_title,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(color: colors.textPrimary),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          l10n.auth_login_subtitle,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: colors.textSecondary),
-                        ),
-                        if (safeFrom != null) ...<Widget>[
-                          const SizedBox(height: 16),
-                          SpatialPlatter(
-                            tone: SpatialPlatterTone.recessed,
-                            borderRadius: glass.radiusControl,
-                            padding: const EdgeInsets.all(14),
-                            child: Text(
-                              l10n.auth_login_redirect_notice(safeFrom),
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(color: colors.textPrimary),
-                            ),
-                          ),
-                        ],
-                        if (kDebugMode) ...<Widget>[
-                          const SizedBox(height: 22),
-                          GlassButton(
-                            label: l10n.auth_debug_sign_in_reader,
-                            expand: true,
-                            onPressed: () => sessionController.signIn(
-                              userId: 'debug-reader',
-                              displayName: l10n.role_reader,
-                              role: AuthRole.reader,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          GlassButton(
-                            label: l10n.auth_debug_sign_in_creator,
-                            variant: GlassButtonVariant.glass,
-                            expand: true,
-                            onPressed: () => sessionController.signIn(
-                              userId: 'debug-creator',
-                              displayName: l10n.role_creator,
-                              role: AuthRole.creator,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          GlassButton(
-                            label: l10n.auth_debug_sign_in_admin,
-                            variant: GlassButtonVariant.danger,
-                            expand: true,
-                            onPressed: () => sessionController.signIn(
-                              userId: 'debug-admin',
-                              displayName: l10n.role_admin,
-                              role: AuthRole.admin,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 14),
-                        GlassButton(
-                          label: l10n.common_back_home,
-                          variant: GlassButtonVariant.ghost,
-                          expand: true,
-                          onPressed: () => context.go(RoutePaths.home),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

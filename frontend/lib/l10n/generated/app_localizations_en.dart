@@ -167,7 +167,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auth_login_subtitle =>
-      'Google and Facebook OAuth flows will connect here in DV-012 / DV-013.';
+      'Continue with your Google account to save reading progress, comment, and rate stories.';
+
+  @override
+  String get auth_continue_with_google => 'Continue with Google';
+
+  @override
+  String get auth_signing_in => 'Redirecting to Google...';
+
+  @override
+  String get auth_callback_title => 'Completing Sign In';
+
+  @override
+  String get auth_callback_verifying =>
+      'Verifying your DocViet session securely...';
+
+  @override
+  String get auth_callback_failed_title => 'Sign In Could Not Be Completed';
+
+  @override
+  String get auth_retry_sign_in => 'Try Signing In Again';
+
+  @override
+  String get auth_security_note =>
+      'No passwords stored. Sessions use short-lived in-memory tokens and HttpOnly cookies.';
+
+  @override
+  String get auth_debug_tools_label => 'Local Dev Role Preview';
 
   @override
   String auth_login_redirect_notice(String targetPath) {
@@ -261,8 +287,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get error_auth_required => 'Please sign in to continue.';
 
   @override
+  String get error_auth_token_expired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
   String get error_auth_token_reused =>
       'Your session was revoked for security reasons. Please sign in again.';
+
+  @override
+  String get error_auth_user_banned =>
+      'This account has been suspended and cannot sign in.';
+
+  @override
+  String get error_auth_oauth_state_invalid =>
+      'Your sign-in session expired or became invalid. Please try again.';
+
+  @override
+  String get error_auth_oauth_failed =>
+      'Google sign-in could not be verified. Please try again.';
+
+  @override
+  String get error_auth_email_not_verified =>
+      'Your Google account email must be verified before signing in.';
+
+  @override
+  String get error_auth_csrf_validation_failed =>
+      'Security check failed for this request. Please reload the page and try again.';
 
   @override
   String get error_forbidden =>

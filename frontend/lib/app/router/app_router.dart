@@ -4,6 +4,8 @@ import 'package:docviet_frontend/app/router/skeleton_pages.dart';
 import 'package:docviet_frontend/core/auth/session_controller.dart';
 import 'package:docviet_frontend/core/config/app_config_providers.dart';
 import 'package:docviet_frontend/core/widgets/app_shell_scaffold.dart';
+import 'package:docviet_frontend/features/auth/presentation/pages/auth_callback_page.dart';
+import 'package:docviet_frontend/features/auth/presentation/pages/login_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -32,8 +34,20 @@ GoRouter appRouter(Ref ref) {
     routes: <RouteBase>[
       GoRoute(
         path: RoutePaths.login,
-        builder: (context, state) =>
-            LoginSkeletonPage(fromPath: state.uri.queryParameters['from']),
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          child: LoginPage(
+            fromPath: state.uri.queryParameters['from'],
+            errorCode: state.uri.queryParameters['error'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: RoutePaths.authCallback,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          child: AuthCallbackPage(
+            returnTo: state.uri.queryParameters['returnTo'],
+          ),
+        ),
       ),
       ShellRoute(
         builder: (context, state, child) =>

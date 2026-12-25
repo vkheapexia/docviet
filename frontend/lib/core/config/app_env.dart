@@ -19,7 +19,7 @@ final class AppEnv {
     return AppEnv(
       apiBaseUrl: const String.fromEnvironment(
         'API_BASE_URL',
-        defaultValue: 'http://127.0.0.1:5000',
+        defaultValue: 'http://localhost:5000',
       ),
       googleOAuthClientId: const String.fromEnvironment(
         'GOOGLE_OAUTH_CLIENT_ID',

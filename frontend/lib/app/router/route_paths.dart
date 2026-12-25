@@ -3,6 +3,7 @@ abstract final class RoutePaths {
   static const String home = '/';
   static const String stories = '/stories';
   static const String login = '/login';
+  static const String authCallback = '/auth/callback';
   static const String profile = '/profile';
   static const String studio = '/studio';
   static const String admin = '/admin';

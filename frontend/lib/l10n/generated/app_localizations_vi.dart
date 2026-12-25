@@ -166,7 +166,33 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get auth_login_subtitle =>
-      'Luồng đăng nhập Google và Facebook OAuth sẽ được kết nối ở DV-012 / DV-013.';
+      'Tiếp tục với tài khoản Google để lưu tiến độ đọc, bình luận và đánh giá truyện.';
+
+  @override
+  String get auth_continue_with_google => 'Tiếp tục với Google';
+
+  @override
+  String get auth_signing_in => 'Đang chuyển đến Google...';
+
+  @override
+  String get auth_callback_title => 'Đang hoàn tất đăng nhập';
+
+  @override
+  String get auth_callback_verifying =>
+      'Đang xác thực phiên DocViet an toàn...';
+
+  @override
+  String get auth_callback_failed_title => 'Không thể hoàn tất đăng nhập';
+
+  @override
+  String get auth_retry_sign_in => 'Thử đăng nhập lại';
+
+  @override
+  String get auth_security_note =>
+      'Không lưu mật khẩu. Phiên dùng token ngắn hạn trong bộ nhớ và cookie HttpOnly.';
+
+  @override
+  String get auth_debug_tools_label => 'Chế độ xem thử vai trò (Dev)';
 
   @override
   String auth_login_redirect_notice(String targetPath) {
@@ -260,8 +286,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get error_auth_required => 'Vui lòng đăng nhập để tiếp tục.';
 
   @override
+  String get error_auth_token_expired =>
+      'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+
+  @override
   String get error_auth_token_reused =>
       'Phiên đăng nhập đã bị thu hồi vì lý do bảo mật. Vui lòng đăng nhập lại.';
+
+  @override
+  String get error_auth_user_banned =>
+      'Tài khoản này đã bị tạm khóa và không thể đăng nhập.';
+
+  @override
+  String get error_auth_oauth_state_invalid =>
+      'Phiên xác thực đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.';
+
+  @override
+  String get error_auth_oauth_failed =>
+      'Không thể xác minh đăng nhập Google. Vui lòng thử lại.';
+
+  @override
+  String get error_auth_email_not_verified =>
+      'Email tài khoản Google của bạn cần được xác minh trước khi đăng nhập.';
+
+  @override
+  String get error_auth_csrf_validation_failed =>
+      'Kiểm tra bảo mật cho yêu cầu thất bại. Hãy tải lại trang và thử lại.';
 
   @override
   String get error_forbidden => 'Bạn không có quyền thực hiện thao tác này.';

@@ -41,6 +41,22 @@ void main() {
       const stale = Failure.precondition();
       expect(stale.toLocalizedMessage(en), equals(en.error_stale_version));
       expect(stale.toLocalizedMessage(vi), equals(vi.error_stale_version));
+
+      const banned = Failure.forbidden(code: ErrorCodes.authUserBanned);
+      expect(banned.toLocalizedMessage(en), equals(en.error_auth_user_banned));
+      expect(banned.toLocalizedMessage(vi), equals(vi.error_auth_user_banned));
+
+      const oauthState = Failure.validation(
+        code: ErrorCodes.authOAuthStateInvalid,
+      );
+      expect(
+        oauthState.toLocalizedMessage(en),
+        equals(en.error_auth_oauth_state_invalid),
+      );
+      expect(
+        oauthState.toLocalizedMessage(vi),
+        equals(vi.error_auth_oauth_state_invalid),
+      );
     });
 
     test('formats rate limit retry countdown placeholder in en and vi', () {

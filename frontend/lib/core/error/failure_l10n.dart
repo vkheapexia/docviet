@@ -50,7 +50,14 @@ extension FailureL10n on Failure {
       ErrorCodes.validationFailed => l10n.error_validation_failed,
       ErrorCodes.invalidRequest => l10n.error_invalid_request,
       ErrorCodes.authRequired => l10n.error_auth_required,
+      ErrorCodes.authTokenExpired => l10n.error_auth_token_expired,
       ErrorCodes.authTokenReused => l10n.error_auth_token_reused,
+      ErrorCodes.authUserBanned => l10n.error_auth_user_banned,
+      ErrorCodes.authOAuthStateInvalid => l10n.error_auth_oauth_state_invalid,
+      ErrorCodes.authOAuthFailed => l10n.error_auth_oauth_failed,
+      ErrorCodes.authEmailNotVerified => l10n.error_auth_email_not_verified,
+      ErrorCodes.authCsrfValidationFailed =>
+        l10n.error_auth_csrf_validation_failed,
       ErrorCodes.forbidden => l10n.error_forbidden,
       ErrorCodes.chapterLocked => l10n.error_chapter_locked,
       ErrorCodes.ageConfirmationRequired =>

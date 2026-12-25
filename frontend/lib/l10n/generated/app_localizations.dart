@@ -398,8 +398,56 @@ abstract class AppLocalizations {
   /// No description provided for @auth_login_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Google and Facebook OAuth flows will connect here in DV-012 / DV-013.'**
+  /// **'Continue with your Google account to save reading progress, comment, and rate stories.'**
   String get auth_login_subtitle;
+
+  /// No description provided for @auth_continue_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get auth_continue_with_google;
+
+  /// No description provided for @auth_signing_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Redirecting to Google...'**
+  String get auth_signing_in;
+
+  /// No description provided for @auth_callback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Completing Sign In'**
+  String get auth_callback_title;
+
+  /// No description provided for @auth_callback_verifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying your DocViet session securely...'**
+  String get auth_callback_verifying;
+
+  /// No description provided for @auth_callback_failed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In Could Not Be Completed'**
+  String get auth_callback_failed_title;
+
+  /// No description provided for @auth_retry_sign_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Signing In Again'**
+  String get auth_retry_sign_in;
+
+  /// No description provided for @auth_security_note.
+  ///
+  /// In en, this message translates to:
+  /// **'No passwords stored. Sessions use short-lived in-memory tokens and HttpOnly cookies.'**
+  String get auth_security_note;
+
+  /// No description provided for @auth_debug_tools_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Dev Role Preview'**
+  String get auth_debug_tools_label;
 
   /// No description provided for @auth_login_redirect_notice.
   ///
@@ -563,11 +611,47 @@ abstract class AppLocalizations {
   /// **'Please sign in to continue.'**
   String get error_auth_required;
 
+  /// No description provided for @error_auth_token_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get error_auth_token_expired;
+
   /// No description provided for @error_auth_token_reused.
   ///
   /// In en, this message translates to:
   /// **'Your session was revoked for security reasons. Please sign in again.'**
   String get error_auth_token_reused;
+
+  /// No description provided for @error_auth_user_banned.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been suspended and cannot sign in.'**
+  String get error_auth_user_banned;
+
+  /// No description provided for @error_auth_oauth_state_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in session expired or became invalid. Please try again.'**
+  String get error_auth_oauth_state_invalid;
+
+  /// No description provided for @error_auth_oauth_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in could not be verified. Please try again.'**
+  String get error_auth_oauth_failed;
+
+  /// No description provided for @error_auth_email_not_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google account email must be verified before signing in.'**
+  String get error_auth_email_not_verified;
+
+  /// No description provided for @error_auth_csrf_validation_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Security check failed for this request. Please reload the page and try again.'**
+  String get error_auth_csrf_validation_failed;
 
   /// No description provided for @error_forbidden.
   ///

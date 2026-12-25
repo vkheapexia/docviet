@@ -5,9 +5,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'session_controller.g.dart';
 
 /// Manages the active user session strictly in memory.
-///
-/// Full Google/Facebook OAuth token exchange & HttpOnly refresh cookie
-/// lifecycle are integrated in DV-012 / DV-013.
 @Riverpod(keepAlive: true)
 class SessionController extends _$SessionController {
   @override
@@ -17,13 +14,23 @@ class SessionController extends _$SessionController {
     required String userId,
     required String displayName,
     required AuthRole role,
+    String? email,
+    String? avatarUrl,
+    bool ageConfirmed = false,
   }) {
     if (role == AuthRole.guest) {
       state = const UserSession.guest();
       return;
     }
 
-    state = UserSession(role: role, userId: userId, displayName: displayName);
+    state = UserSession(
+      role: role,
+      userId: userId,
+      displayName: displayName,
+      email: email,
+      avatarUrl: avatarUrl,
+      ageConfirmed: ageConfirmed,
+    );
   }
 
   void signOut() {

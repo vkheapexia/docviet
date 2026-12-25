@@ -131,13 +131,17 @@ class _GlassButtonState extends State<GlassButton> {
                     Icon(widget.icon, size: 18, color: foreground),
                     const SizedBox(width: 8),
                   ],
-                  Text(
-                    widget.label,
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: foreground,
-                      fontWeight: widget.variant == GlassButtonVariant.primary
-                          ? FontWeight.w600
-                          : FontWeight.w500,
+                  Flexible(
+                    child: Text(
+                      widget.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: foreground,
+                        fontWeight: widget.variant == GlassButtonVariant.primary
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
