@@ -103,3 +103,9 @@ dotnet_diagnostic.CA1716.severity = none
 [**/tests/**/*.cs]
 dotnet_diagnostic.CA1707.severity = none
 
+# EF Core generated migration scaffolding & model snapshots
+[**/Persistence/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.CA1861.severity = none
+csharp_style_namespace_declarations = block_scoped:none
+

@@ -19,6 +19,7 @@ try
 
     builder.AddObservability();
     builder.AddDocVietOpenApi();
+    builder.AddDocVietAuth();
 
     builder.Services.ConfigureHttpJsonOptions(options =>
     {
@@ -29,6 +30,7 @@ try
 
     builder.Services.AddHttpContextAccessor();
     builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
+    builder.Services.AddSingleton<IAuthCookieService, AuthCookieService>();
 
     builder.Services.AddProblemDetails(options =>
     {
@@ -48,15 +50,18 @@ try
     WebApplication app = builder.Build();
 
     app.UseMiddleware<RequestIdMiddleware>();
-    app.UseMiddleware<LogContextEnrichmentMiddleware>();
     app.UseRequestObservability();
     app.UseExceptionHandler();
     app.UseStatusCodePages();
+    app.UseCors(AuthExtensions.CorsPolicyName);
+    app.UseAuthentication();
+    app.UseMiddleware<LogContextEnrichmentMiddleware>();
+    app.UseAuthorization();
 
     app.MapDocVietHealthChecks();
     app.MapDocVietOpenApi();
 
-    RouteGroupBuilder apiV1 = app.MapGroup("/api/v1");
+    RouteGroupBuilder apiV1 = app.MapGroup("/api/v1").RequireAuthorization();
     app.MapEndpoints(apiV1);
 
     await app.RunAsync().ConfigureAwait(false);

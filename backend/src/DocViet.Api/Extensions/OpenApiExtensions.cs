@@ -131,12 +131,13 @@ public static class OpenApiExtensions
                 }));
         }
 
-        app.MapOpenApi("/openapi/{documentName}.json");
+        app.MapOpenApi("/openapi/{documentName}.json")
+            .AllowAnonymous();
         app.MapScalarApiReference("/scalar", scalar =>
         {
             scalar.Title = "DocViet API Reference";
             scalar.OpenApiRoutePattern = "/openapi/{documentName}.json";
-        });
+        }).AllowAnonymous();
 
         return app;
     }

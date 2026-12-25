@@ -48,6 +48,7 @@ public static class HealthCheckExtensions
                     [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable,
                 },
             })
+            .AllowAnonymous()
             .ExcludeFromDescription();
 
         app.MapHealthChecks(
@@ -63,6 +64,7 @@ public static class HealthCheckExtensions
                     [HealthStatus.Unhealthy] = StatusCodes.Status503ServiceUnavailable,
                 },
             })
+            .AllowAnonymous()
             .ExcludeFromDescription();
 
         return app;
