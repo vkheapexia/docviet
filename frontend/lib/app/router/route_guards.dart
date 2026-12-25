@@ -19,7 +19,19 @@ abstract final class RouteGuards {
       return RoutePaths.comingSoon;
     }
 
-    // 2. Keep already signed-in users out of /login and honor safe `?from=`.
+    // 2. Allow OAuth callback route while unauthenticated; once session is
+    // hydrated, redirect cleanly to safe `returnTo` (or Home) without double-nav.
+    if (path == RoutePaths.authCallback) {
+      if (!session.isAuthenticated) {
+        return null;
+      }
+      final safeTarget = sanitizeInternalRedirect(
+        uri.queryParameters['returnTo'],
+      );
+      return safeTarget ?? RoutePaths.home;
+    }
+
+    // 3. Keep already signed-in users out of /login and honor safe `?from=`.
     if (path == RoutePaths.login) {
       if (!session.isAuthenticated) {
         return null;
@@ -69,7 +81,8 @@ abstract final class RouteGuards {
       return null;
     }
 
-    if (parsed.path == RoutePaths.login) {
+    if (parsed.path == RoutePaths.login ||
+        parsed.path == RoutePaths.authCallback) {
       return null;
     }
 

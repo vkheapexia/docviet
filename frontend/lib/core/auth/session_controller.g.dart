@@ -9,23 +9,14 @@ part of 'session_controller.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Manages the active user session strictly in memory.
-///
-/// Full Google/Facebook OAuth token exchange & HttpOnly refresh cookie
-/// lifecycle are integrated in DV-012 / DV-013.
 
 @ProviderFor(SessionController)
 final sessionControllerProvider = SessionControllerProvider._();
 
 /// Manages the active user session strictly in memory.
-///
-/// Full Google/Facebook OAuth token exchange & HttpOnly refresh cookie
-/// lifecycle are integrated in DV-012 / DV-013.
 final class SessionControllerProvider
     extends $NotifierProvider<SessionController, UserSession> {
   /// Manages the active user session strictly in memory.
-  ///
-  /// Full Google/Facebook OAuth token exchange & HttpOnly refresh cookie
-  /// lifecycle are integrated in DV-012 / DV-013.
   SessionControllerProvider._()
     : super(
         from: null,
@@ -53,12 +44,9 @@ final class SessionControllerProvider
   }
 }
 
-String _$sessionControllerHash() => r'fcd1e48d3922e30b4d9e1645b185da6c6930b9f4';
+String _$sessionControllerHash() => r'73e8a69c48afc72764ada1b46da29e50447b3a9f';
 
 /// Manages the active user session strictly in memory.
-///
-/// Full Google/Facebook OAuth token exchange & HttpOnly refresh cookie
-/// lifecycle are integrated in DV-012 / DV-013.
 
 abstract class _$SessionController extends $Notifier<UserSession> {
   UserSession build();

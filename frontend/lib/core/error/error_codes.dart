@@ -5,7 +5,13 @@ abstract final class ErrorCodes {
   static const String validationFailed = 'VALIDATION_FAILED';
   static const String invalidRequest = 'INVALID_REQUEST';
   static const String authRequired = 'AUTH_REQUIRED';
+  static const String authTokenExpired = 'AUTH_TOKEN_EXPIRED';
   static const String authTokenReused = 'AUTH_TOKEN_REUSED';
+  static const String authUserBanned = 'AUTH_USER_BANNED';
+  static const String authOAuthStateInvalid = 'AUTH_OAUTH_STATE_INVALID';
+  static const String authOAuthFailed = 'AUTH_OAUTH_FAILED';
+  static const String authEmailNotVerified = 'AUTH_EMAIL_NOT_VERIFIED';
+  static const String authCsrfValidationFailed = 'AUTH_CSRF_VALIDATION_FAILED';
   static const String forbidden = 'FORBIDDEN';
   static const String chapterLocked = 'CHAPTER_LOCKED';
   static const String ageConfirmationRequired = 'AGE_CONFIRMATION_REQUIRED';

@@ -164,6 +164,38 @@ void main() {
   });
 
   group('RouteGuards.evaluate - login redirect & open redirect protection', () {
+    test(
+      'allows Guest on /auth/callback and redirects authenticated user to safe returnTo',
+      () {
+        expect(
+          RouteGuards.evaluate(
+            uri: Uri.parse('/auth/callback?returnTo=%2Fprofile'),
+            session: guest,
+            features: defaultFlags,
+          ),
+          isNull,
+        );
+        expect(
+          RouteGuards.evaluate(
+            uri: Uri.parse('/auth/callback?returnTo=%2Fprofile'),
+            session: reader,
+            features: defaultFlags,
+          ),
+          equals('/profile'),
+        );
+        expect(
+          RouteGuards.evaluate(
+            uri: Uri.parse(
+              '/auth/callback?returnTo=https%3A%2F%2Fevil.example',
+            ),
+            session: reader,
+            features: defaultFlags,
+          ),
+          equals(RoutePaths.home),
+        );
+      },
+    );
+
     test('allows Guest on /login', () {
       final redirect = RouteGuards.evaluate(
         uri: Uri.parse('/login?from=%2Fprofile'),

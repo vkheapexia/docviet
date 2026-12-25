@@ -9,9 +9,26 @@ part 'network_providers.g.dart';
 
 /// Provides the in-memory token delegate consumed by `AuthInterceptor`.
 ///
-/// Overridden with the OAuth/cookie refresh implementation in DV-013.
+/// Overridden in `bootstrap` with `AuthTokenDelegateImpl` so `core/network`
+/// remains decoupled from `features/auth`.
 @Riverpod(keepAlive: true)
 AuthTokenDelegate authTokenDelegate(Ref ref) => const NoopAuthTokenDelegate();
+
+/// Dedicated [Dio] client for cookie-based auth endpoints (`/auth/refresh`,
+/// `/auth/logout`) without `AuthInterceptor` to eliminate circular dependencies.
+@Riverpod(keepAlive: true)
+Dio authDioClient(Ref ref) {
+  final env = ref.watch(appEnvProvider);
+
+  final dio = DioClientFactory.create(
+    env: env,
+    readLanguageCode: () => ref.read(localeControllerProvider).languageCode,
+    tokenDelegate: const NoopAuthTokenDelegate(),
+  );
+
+  ref.onDispose(dio.close);
+  return dio;
+}
 
 /// Application-wide [Dio] client configured for DocViet's `/api/v1` contract.
 @Riverpod(keepAlive: true)

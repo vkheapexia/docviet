@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:docviet_frontend/app/router/route_paths.dart';
 import 'package:docviet_frontend/app/theme/docviet_colors.dart';
 import 'package:docviet_frontend/core/auth/auth_role.dart';
@@ -6,6 +8,7 @@ import 'package:docviet_frontend/core/auth/user_session.dart';
 import 'package:docviet_frontend/core/widgets/glass_button.dart';
 import 'package:docviet_frontend/core/widgets/liquid_glass_surface.dart';
 import 'package:docviet_frontend/core/widgets/locale_switcher.dart';
+import 'package:docviet_frontend/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:docviet_frontend/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -263,7 +266,7 @@ class _AppShellScaffoldState extends ConsumerState<AppShellScaffold> {
 
   void _handleAuthAction(UserSession session) {
     if (session.isAuthenticated) {
-      ref.read(sessionControllerProvider.notifier).signOut();
+      unawaited(ref.read(authControllerProvider.notifier).signOut());
       return;
     }
     context.go(RoutePaths.login);

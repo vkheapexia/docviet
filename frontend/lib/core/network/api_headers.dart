@@ -9,6 +9,8 @@ abstract final class ApiHeaders {
   static const String idempotencyKey = 'Idempotency-Key';
   static const String requestId = 'X-Request-Id';
   static const String retryAfter = 'Retry-After';
+  static const String csrf = 'X-DocViet-Csrf';
+  static const String csrfValue = '1';
 
   static const String jsonMediaType = 'application/json';
   static const String problemJsonMediaType = 'application/problem+json';

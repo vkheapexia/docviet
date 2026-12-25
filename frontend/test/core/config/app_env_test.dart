@@ -34,7 +34,7 @@ void main() {
     test('fromEnvironment provides local default API base URL', () {
       final env = AppEnv.fromEnvironment();
 
-      expect(env.apiBaseUri, equals(Uri.parse('http://127.0.0.1:5000')));
+      expect(env.apiBaseUri, equals(Uri.parse('http://localhost:5000')));
       expect(env.features, equals(const FeatureFlags()));
     });
 

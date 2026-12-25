@@ -4,6 +4,7 @@ import 'package:docviet_frontend/app/router/route_paths.dart';
 import 'package:docviet_frontend/app/router/skeleton_pages.dart';
 import 'package:docviet_frontend/core/auth/auth_role.dart';
 import 'package:docviet_frontend/core/auth/session_controller.dart';
+import 'package:docviet_frontend/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,7 +29,7 @@ void main() {
         container.read(appRouterProvider).go(RoutePaths.profile);
         await tester.pumpAndSettle();
 
-        expect(find.byType(LoginSkeletonPage), findsOneWidget);
+        expect(find.byType(LoginPage), findsOneWidget);
 
         container
             .read(sessionControllerProvider.notifier)
