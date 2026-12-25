@@ -1,5 +1,7 @@
+using DocViet.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -42,6 +44,13 @@ public sealed class PostgresIntegrationFixture : IAsyncLifetime
     public HttpClient CreateClient() =>
         (_factory ?? throw new InvalidOperationException("Fixture has not been initialized.")).CreateClient();
 
+    public HttpClient CreateClient(WebApplicationFactoryClientOptions options) =>
+        (_factory ?? throw new InvalidOperationException("Fixture has not been initialized.")).CreateClient(options);
+
+    public WebApplicationFactory<Program> WithWebHostBuilder(Action<IWebHostBuilder> configuration) =>
+        (_factory ?? throw new InvalidOperationException("Fixture has not been initialized."))
+            .WithWebHostBuilder(configuration);
+
     public IServiceScope CreateScope() => Services.CreateScope();
 
     public async Task InitializeAsync()
@@ -59,9 +68,23 @@ public sealed class PostgresIntegrationFixture : IAsyncLifetime
                     ["ConnectionStrings:Default"] = connectionString,
                     ["ConnectionStrings:Migrations"] = connectionString,
                     ["Storage:HealthCheckEnabled"] = "false",
+                    ["Jwt:Issuer"] = "https://api.docviet.local",
+                    ["Jwt:Audience"] = "https://docviet.local",
+                    ["Jwt:KeyId"] = "test-key-1",
+                    ["Jwt:SigningKey"] = "CHANGE_ME_TEST_JWT_SIGNING_KEY_AT_LEAST_32_CHARS",
+                    ["Auth:FrontendBaseUrl"] = "http://localhost:3000",
+                    ["Auth:CookieSecure"] = "false",
+                    ["Auth:Google:ClientId"] = "CHANGE_ME_TEST_GOOGLE_CLIENT_ID",
+                    ["Auth:Google:ClientSecret"] = "CHANGE_ME_TEST_GOOGLE_CLIENT_SECRET",
+                    ["Auth:Google:CallbackUri"] = "http://localhost:5000/api/v1/auth/google/callback",
+                    ["Cors:AllowedOrigins:0"] = "http://localhost:3000",
                 });
             });
         });
+
+        using IServiceScope scope = _factory.Services.CreateScope();
+        AppDbContext dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await dbContext.Database.MigrateAsync().ConfigureAwait(false);
     }
 
     public async Task ResetDatabaseAsync(CancellationToken cancellationToken = default)
@@ -118,4 +141,3 @@ public sealed class PostgresIntegrationFixture : IAsyncLifetime
         return result is true;
     }
 }
-

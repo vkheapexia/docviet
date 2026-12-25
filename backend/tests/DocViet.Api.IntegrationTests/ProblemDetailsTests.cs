@@ -144,6 +144,13 @@ public sealed class ProblemDetailsTests : IClassFixture<ProblemDetailsTests.Test
                 config.AddInMemoryCollection(new Dictionary<string, string?>
                 {
                     ["ConnectionStrings:Default"] = string.Empty,
+                    ["Jwt:Issuer"] = "https://api.docviet.local",
+                    ["Jwt:Audience"] = "https://docviet.local",
+                    ["Jwt:SigningKey"] = "CHANGE_ME_TEST_JWT_SIGNING_KEY_AT_LEAST_32_CHARS",
+                    ["Auth:FrontendBaseUrl"] = "https://docviet.local",
+                    ["Auth:Google:ClientId"] = "CHANGE_ME_TEST_CLIENT_ID",
+                    ["Auth:Google:ClientSecret"] = "CHANGE_ME_TEST_CLIENT_SECRET",
+                    ["Auth:Google:CallbackUri"] = "https://api.docviet.local/api/v1/auth/google/callback",
                 });
             });
         });
@@ -186,17 +193,17 @@ public sealed class ProblemDetailsTests : IClassFixture<ProblemDetailsTests.Test
                 };
 
                 return Result.Failure(error).ToHttpResult(httpContext);
-            });
+            }).AllowAnonymous();
 
             app.MapGet("/_test/exceptions/unhandled", () =>
             {
                 throw new InvalidOperationException("SENSITIVE_SQL_CONNECTION_DETAILS");
-            });
+            }).AllowAnonymous();
 
             app.MapGet("/_test/exceptions/domain", () =>
             {
                 throw new DomainException(Error.Conflict("CHAPTER_ALREADY_PUBLISHED"));
-            });
+            }).AllowAnonymous();
         }
     }
 }

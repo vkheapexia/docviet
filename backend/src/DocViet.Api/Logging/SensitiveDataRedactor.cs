@@ -23,6 +23,9 @@ public static class SensitiveDataRedactor
         "credential",
         "passphrase",
         "bearer",
+        "codeverifier",
+        "idtoken",
+        "clientsecret",
     ];
 
     public static bool IsSensitiveKey(string? propertyName)

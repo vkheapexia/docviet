@@ -63,6 +63,13 @@ public sealed class OpenApiAndObservabilityTests
             configuration: new Dictionary<string, string?>
             {
                 ["ConnectionStrings:Default"] = "Host=127.0.0.1;Port=5432;Database=docviet;Username=docviet_app;Password=test",
+                ["Jwt:Issuer"] = "https://api.docviet.local",
+                ["Jwt:Audience"] = "https://docviet.local",
+                ["Jwt:SigningKey"] = "CHANGE_ME_TEST_JWT_SIGNING_KEY_AT_LEAST_32_CHARS",
+                ["Auth:FrontendBaseUrl"] = "https://docviet.local",
+                ["Auth:Google:ClientId"] = "CHANGE_ME_TEST_CLIENT_ID",
+                ["Auth:Google:ClientSecret"] = "CHANGE_ME_TEST_CLIENT_SECRET",
+                ["Auth:Google:CallbackUri"] = "https://api.docviet.local/api/v1/auth/google/callback",
                 ["OpenApi:Enabled"] = "true",
                 ["OpenApi:StagingAccessKey"] = "should-still-be-ignored-in-production",
             });
@@ -88,6 +95,13 @@ public sealed class OpenApiAndObservabilityTests
             configuration: new Dictionary<string, string?>
             {
                 ["ConnectionStrings:Default"] = "Host=127.0.0.1;Port=5432;Database=docviet;Username=docviet_app;Password=test",
+                ["Jwt:Issuer"] = "https://api.docviet.local",
+                ["Jwt:Audience"] = "https://docviet.local",
+                ["Jwt:SigningKey"] = "CHANGE_ME_TEST_JWT_SIGNING_KEY_AT_LEAST_32_CHARS",
+                ["Auth:FrontendBaseUrl"] = "https://staging.docviet.local",
+                ["Auth:Google:ClientId"] = "CHANGE_ME_TEST_CLIENT_ID",
+                ["Auth:Google:ClientSecret"] = "CHANGE_ME_TEST_CLIENT_SECRET",
+                ["Auth:Google:CallbackUri"] = "https://api-staging.docviet.local/api/v1/auth/google/callback",
                 ["OpenApi:Enabled"] = "true",
                 ["OpenApi:StagingAccessKey"] = StagingKey,
                 ["OpenApi:IncludeInternalEndpoints"] = "false",
@@ -125,6 +139,13 @@ public sealed class OpenApiAndObservabilityTests
             configuration: new Dictionary<string, string?>
             {
                 ["ConnectionStrings:Default"] = "Host=127.0.0.1;Port=5432;Database=docviet;Username=docviet_app;Password=test",
+                ["Jwt:Issuer"] = "https://api.docviet.local",
+                ["Jwt:Audience"] = "https://docviet.local",
+                ["Jwt:SigningKey"] = "CHANGE_ME_TEST_JWT_SIGNING_KEY_AT_LEAST_32_CHARS",
+                ["Auth:FrontendBaseUrl"] = "https://staging.docviet.local",
+                ["Auth:Google:ClientId"] = "CHANGE_ME_TEST_CLIENT_ID",
+                ["Auth:Google:ClientSecret"] = "CHANGE_ME_TEST_CLIENT_SECRET",
+                ["Auth:Google:CallbackUri"] = "https://api-staging.docviet.local/api/v1/auth/google/callback",
                 ["OpenApi:Enabled"] = "true",
                 ["OpenApi:StagingAccessKey"] = string.Empty,
             });
@@ -303,7 +324,7 @@ public sealed class OpenApiAndObservabilityTests
 #pragma warning restore CA1848, CA1873
 
                 return Result.Failure(Error.NotFound("STORY_NOT_FOUND")).ToHttpResult(httpContext);
-            });
+            }).AllowAnonymous();
         }
     }
 

@@ -56,12 +56,17 @@ be-build:
 be-test:
     dotnet test backend/DocViet.sln
 
+be-migrate:
+    if (Test-Path .env) { Get-Content .env | Where-Object { $_ -match '^[^#].+=' } | ForEach-Object { $k,$v = $_ -split '=',2; [Environment]::SetEnvironmentVariable($k.Trim(), $v.Trim()) } }
+    dotnet tool restore
+    dotnet ef database update --project backend/src/DocViet.Infrastructure --startup-project backend/src/DocViet.Api
+
 be-watch:
     dotnet watch --project backend/src/DocViet.Api
 
 # Frontend shortcuts (available from DV-008)
 fe-web device="edge":
-    Push-Location frontend; flutter run -d {{device}} --dart-define-from-file=env/local.json; Pop-Location
+    Push-Location frontend; flutter run -d {{device}} --web-hostname localhost --web-port 3000 --dart-define-from-file=env/local.json; Pop-Location
 
 fe-test:
     Push-Location frontend; flutter test; Pop-Location
